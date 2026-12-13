@@ -90,7 +90,7 @@ Your home folder is where Windows keeps your personal files. Check whether the t
 Test-Path "$HOME\janus-tutorial"
 ~~~
 
-If the answer is `False`, create the folder below. If it is `True`, stop: do not overwrite it. Resume your own tutorial from Step 8, or choose a different unused folder name and substitute it consistently.
+If the answer is `False`, create the folder below. If it is `True`, do not overwrite it. If it is your completed tutorial, resume from Step 8. If setup was interrupted, inspect the files and resume at the first unfinished step, or choose a different unused folder name and use it consistently.
 
 ~~~powershell
 New-Item -ItemType Directory -Path "$HOME\janus-tutorial"
@@ -98,7 +98,7 @@ Set-Location "$HOME\janus-tutorial"
 Get-Location
 ~~~
 
-The displayed path should end in `janus-tutorial`. Now let uv download or reuse its own managed Python 3.12, independent of other Python installations:
+The displayed path should end in `janus-tutorial` (or your chosen folder name). Now let uv download or reuse its own managed Python 3.12, independent of other Python installations:
 
 ~~~powershell
 uv venv --managed-python --python 3.12
@@ -172,7 +172,7 @@ This is a teaching structure, not an experimental dataset. The 5.43 Å cubic cel
 
 A **single-point calculation** predicts energy, forces and other supported properties for a structure without moving its atoms.
 
-First download the exact reference model from the official MACE release. This is a pretrained model file (about 31 MiB), not a new software installation. In a new tutorial folder:
+First download the exact reference model from the official MACE release. This is a pretrained model file (about 31 MiB), not a new software installation. Stay in the same tutorial folder. If `reference.model` already exists, verify its fingerprint below before deciding whether to download again; do not overwrite an unrelated file.
 
 ~~~powershell
 curl.exe --fail --location --output reference.model https://github.com/ACEsuit/mace-foundations/releases/download/mace_mp_0/2023-12-10-mace-128-L0_energy_epoch-249.model
@@ -190,7 +190,7 @@ Expected fingerprint, measured from the official release download:
 2ddb079cee0e131eaaf6912ba581b394551ead283e95c99cfe78c605d10b5736
 ~~~
 
-Continue only if it matches exactly. The following command uses the verified local file rather than a model alias. This makes the same model available to both calculations.
+Continue only if it matches exactly. Read the model's license and use trusted upstream checkpoints only. Do not change PyTorch security settings to load arbitrary model files. The following command uses the verified local file rather than a model alias.
 
 ~~~powershell
 .\.venv\Scripts\janus.exe singlepoint --struct silicon.xyz --arch mace_mp --model reference.model --device cpu --out silicon-before.extxyz --no-tracker
@@ -212,9 +212,9 @@ Continue only if it matches exactly. The following command uses the verified loc
 
 </details>
 
-Read the model's license and use trusted upstream models only. Keep `reference.model` in the tutorial folder so the next calculation can reuse it. The fingerprint is our measured digest, not an upstream-signed checksum. See the [installation audit](validation/INSTALLATION_PATH_AUDIT.md) for provenance. Model-loading warnings about weights_only deserve attention: do not change PyTorch security settings to load arbitrary checkpoints.
+Keep `reference.model` in the tutorial folder so the next calculation can reuse it. The fingerprint is our measured digest, not an upstream-signed checksum. See the [installation audit](validation/INSTALLATION_PATH_AUDIT.md) for provenance.
 
-**Checkpoint:**
+Inspect the output:
 
 ~~~powershell
 Get-Item silicon-before.extxyz
