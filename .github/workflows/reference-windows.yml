@@ -52,3 +52,4 @@ jobs:
           curl.exe --fail --location --output check_results.py https://raw.githubusercontent.com/heyyuxi/janus-mace-for-beginners/6d7d4891efad15a308b477121b6830d03adeb00c/scripts/check_results.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           .\.venv\Scripts\python.exe check_results.py silicon-before.extxyz silicon-after.extxyz
+          .\.venv\Scripts\python.exe scripts/check_results.py silicon-before.extxyz silicon-after.extxyz
