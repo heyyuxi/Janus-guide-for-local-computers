@@ -6,7 +6,7 @@ A free, step-by-step guide for chemistry, materials science and physics students
 
 **Windows users: stay in Windows.** No Ubuntu, WSL, Docker, GPU, Linux commands, or separately installed Anaconda is required for the main tutorial. You will use PowerShell and uv to set up an isolated Python environment and run a small CPU calculation.
 
-> **Draft / partial validation:** Two native Windows CPU runs passed on the same prepared workstation, and the cached model matched the official release download by SHA256. Fresh setup on a hosted Windows runner and the complete from-zero beginner walkthrough remain separate validation tasks. See [evidence](validation/INSTALLATION_PATH_AUDIT.md) and [status](validation/STATUS.md).
+> **Draft / partial validation:** Two native Windows CPU runs passed on the same prepared workstation, and the cached model matched the official release download by SHA256. A fresh hosted Windows environment also passed the reference calculation with identical reported values. Manual first-time uv/WinGet onboarding and the beginner walkthrough remain untested. See [evidence](validation/INSTALLATION_PATH_AUDIT.md) and [status](validation/STATUS.md).
 
 ## Start here
 
@@ -84,7 +84,7 @@ uv pip check --python .\.venv\Scripts\python.exe
 uv pip freeze --python .\.venv\Scripts\python.exe | Set-Content -Encoding utf8 environment.txt
 ~~~
 
-Our prepared Windows test used uv 0.10.4, Python 3.12.4, PyTorch 2.15.0+cpu, ASE 3.30.0 and MACE 0.3.17. The installer and managed-Python download on a fresh beginner computer are not yet established by that test.
+Our prepared Windows test used uv 0.10.4, Python 3.12.4, PyTorch 2.15.0+cpu, ASE 3.30.0 and MACE 0.3.17. A separate hosted Windows test installed uv-managed Python 3.12.12 and reproduced the results. The manual WinGet step and beginner-machine onboarding remain untested.
 
 ## 4. Create your first atomic structure
 
@@ -164,7 +164,7 @@ Read both output files using ASE; this does not run another simulation.
 .\.venv\Scripts\python.exe -c "from ase.io import read; import numpy as np; a=read('silicon-before.extxyz'); b=read('silicon-after.extxyz'); print('Max force before (eV/A):', np.linalg.norm(a.arrays['mace_mp_forces'], axis=1).max()); print('Max force after (eV/A):', np.linalg.norm(b.arrays['mace_mp_forces'], axis=1).max())"
 ~~~
 
-For this deliberately perturbed structure, the expected qualitative outcome is a lower energy and a final maximum force at or below 0.05 eV/angstrom (allow for minor floating-point differences). Check that the atom count and periodic cell remain unchanged. Two runs on the same prepared native Windows machine gave -42.856214 eV before and -42.953633 eV after, with final maximum force 0.044385 eV/angstrom; see the audit for exact results and limitations. These are observed values, not universal tolerances.
+For this deliberately perturbed structure, the expected qualitative outcome is a lower energy and a final maximum force at or below 0.05 eV/angstrom (allow for minor floating-point differences). Check that the atom count and periodic cell remain unchanged. Two local runs and one hosted Windows run gave -42.856214 eV before and -42.953633 eV after, with final maximum force 0.044385 eV/angstrom; see the audit for exact results and limitations. These are observed values, not universal tolerances.
 
 If the keys are missing, inspect the stored properties with:
 
@@ -174,13 +174,19 @@ If the keys are missing, inspect the stored properties with:
 
 Do not silently substitute a different energy or force quantity.
 
-**Optional automatic check (for humans and agents):** Download [check_results.py](scripts/check_results.py) to your tutorial folder (save the raw Python file, not the GitHub HTML page), then run it from the same PowerShell working folder:
+**Optional automatic check (for humans and agents):** From the same PowerShell working folder, download the [verifier source](scripts/check_results.py) from this repository (skip the download if you already have the file). If a file with this name exists, inspect it before replacing it:
+
+~~~powershell
+curl.exe --fail --location --output check_results.py https://raw.githubusercontent.com/heyyuxi/janus-mace-for-beginners/main/scripts/check_results.py
+~~~
+
+Stop if the download fails. Then run:
 
 ~~~powershell
 .\.venv\Scripts\python.exe check_results.py silicon-before.extxyz silicon-after.extxyz
 ~~~
 
-The script prints a JSON report with energy, maximum atomic force and PASS/FAIL, and returns a nonzero exit code on failure. It checks the fixed-cell eight-silicon-atom teaching example only. To test its decision logic without any extra Python packages, run `.\.venv\Scripts\python.exe check_results.py --self-test`. The ten synthetic tests and two real native Windows ASE/Janus file-reading tests have passed. A PASS does not establish the model identity, physical accuracy, or suitability for your own research; confirm these separately.
+The script prints a JSON report with energy, maximum atomic force and PASS/FAIL, and returns a nonzero exit code on failure. It checks the fixed-cell eight-silicon-atom teaching example only. To test its decision logic without any extra Python packages, run `.\.venv\Scripts\python.exe check_results.py --self-test`. The ten synthetic tests and three real Windows ASE/Janus file-reading tests have passed. A PASS does not establish the model identity, physical accuracy, or suitability for your own research; confirm these separately.
 
 To inspect your files in Windows File Explorer, run the following in PowerShell:
 
@@ -238,7 +244,7 @@ Successful execution is only a software check. A pretrained MLIP is not a substi
 
 ## Roadmap
 
-First deliver a verified native Windows CPU tutorial, with a fresh-install test, beginner walkthrough and maintained reference checks. Other OS paths, optional GPU acceleration, visualization, molecular dynamics and research examples are separate extensions. Do not add them to the required beginner path before validation.
+Complete the manual first-time installation walkthrough, beginner review and release checks for the native Windows CPU tutorial; maintain the successful hosted reference check. Other OS paths, optional GPU acceleration, visualization, molecular dynamics and research examples are separate extensions. Do not add them to the required beginner path before validation.
 
 ## Official resources and citation
 
