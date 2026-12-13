@@ -33,5 +33,5 @@ This is an independent beginner-first educational repository for Janus-core and 
 
 ## Visual onboarding
 
-- Follow [the visual onboarding plan](validation/VISUAL_ONBOARDING_PLAN.md). Keep README commands canonical; link from the visual companion instead of copying a divergent procedure.
+- Follow [the visual onboarding plan](validation/VISUAL_ONBOARDING_PLAN.md). Keep README the complete illustrated primary path, with commands and checks adjacent. The visual companion is optional; link to canonical commands rather than copying a divergent procedure. Keep safety-critical steps visible; fold only optional background and alternate analysis.
 - Distinguish actual screenshots, reconstructed illustrations and measured reference charts. Do not invent UI captures, redact personal information, and keep text alternatives. Review image links and file sizes before publication.
