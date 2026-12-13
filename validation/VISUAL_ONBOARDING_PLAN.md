@@ -26,14 +26,14 @@ Use a clean, dedicated Windows tutorial session. Capture actual application UI a
 | P0 | step-01-open-powershell | Start search for PowerShell; show ordinary launch, not administrator |
 | P0 | step-02-uv-version | Captured and reviewed: real version check and returning demo prompt |
 | P1 | step-03-install-uv | Actual WinGet installation on a fresh approved environment; note untested until captured |
-| P0 | step-04-create-folder | Test-Path / Get-Location; show intended folder and collision branch separately |
+| P0 | step-04-create-folder | Captured: actual Test-Path before/after and creation of a demo subfolder; collision recovery and Get-Location not captured |
 | P0 | step-05-create-venv | Managed Python creation and Python 3.12.x output |
 | P0 | step-06-install-janus | Successful install and dependency check; crop long output |
 | P0 | step-07-janus-version | Captured and reviewed: Janus 0.9.9 and Python 3.12.4; CPU check remains a separate command |
-| P1 | step-08-generate-structure | Input file and atom count 8 |
+| P1 | step-08-generate-structure | Captured: newly generated input and atom count 8 |
 | P0 | step-09-model-check | Captured and reviewed: complete SHA256 on previously downloaded official file; fresh download not captured |
 | P1 | step-10-singlepoint | Command and actual output file |
-| P0 | step-11-geomopt | Final iteration, energy, maximum force and target |
+| P0 | step-11-geomopt | Captured: new optimization rows, final iteration 10 and fmax 0.044385; target given in tutorial |
 | P0 | step-12-pass-output | Captured and reviewed: actual verifier PASS and measured results |
 | P1 | step-13-results-folder | File Explorer showing what to retain and what takes space |
 
@@ -43,7 +43,7 @@ Four reviewed PNGs (785 × 408 pixels) committed in `e0475a5e7eb6529d76ed6f46a45
 
 Published PNGs total 49,242 bytes. The temporary capture scripts and both initial/refined PNG sets remain inside the existing project test root for later cleanup; no dependency installation or cache purge occurred.
 
-## Phase V3 — motion demos (pending)
+## Phase V3 — motion demos (in progress)
 
 | Asset (GIF) | Single task |
 | --- | --- |
@@ -51,11 +51,13 @@ Published PNGs total 49,242 bytes. The temporary capture scripts and both initia
 | install-uv | Enter install command, show actual prompts and successful check; clearly mark any time cut |
 | create-venv | Move into the tutorial folder, create the environment, check Python |
 | run-first-calculation | Run the reference calculation and show result file; mark any time cut |
-| run-verifier | Run verification and identify PASS |
+| run-verifier | Completed: staged four-frame GIF from real command execution and output; link and static alternative |
 
 Prioritize open-powershell and run-verifier. Add the others only if they solve a demonstrated comprehension problem; avoid forcing animated downloads on the main README. Prefer short focused clips, with a static text alternative and no rapid flashing. Show playback speed or cuts explicitly. No audio needed.
 
 ## Phase V4 — error examples (pending)
+
+Batch 2 capture record (2026-12-14 local date): commit `0890cdc05b84859bee7a3b34671ebf2ac4a4b119` adds three reviewed 785 × 408 PNGs and one 785 × 408 GIF (4 frames, durations 1400/2500/2000/4500 ms, 10,100 bytes). Only the dedicated demo console was captured. The folder demonstration creates a subfolder within the existing test root, generates an eight-atom silicon input with the existing environment, and runs a new geometry optimization with the previously verified official checkpoint. Actual LBFGS rows are shown; other logs are omitted to avoid exposing private paths. The final maximum force was 0.044385 eV/angstrom at iteration 10. The GIF stages show an actual verifier invocation on saved outputs with a generic prompt; it is not a continuous real-time screen recording. All source frames were visually checked; no new dependencies were installed. Temporary capture files remain confined to the existing test root.
 
 Capture or clearly label an illustration for uv not recognized, existing folder, wrong working directory, Python prompt, failed download and hash mismatch. Never execute a mismatched model. Link recovery to the canonical troubleshooting instructions.
 
