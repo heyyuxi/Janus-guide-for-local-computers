@@ -1,0 +1,49 @@
+name: Windows reference
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-reference-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  reference-windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.10.4"
+          enable-cache: false
+      - name: Fresh managed Python and CPU dependencies
+        run: |
+          uv venv --managed-python --python 3.12
+          uv pip install --python .\.venv\Scripts\python.exe --torch-backend cpu 'janus-core[mace]==0.9.9'
+          uv pip check --python .\.venv\Scripts\python.exe
+          .\.venv\Scripts\python.exe -c "import torch, ase, mace; assert torch.version.cuda is None; print(torch.__version__, ase.__version__, mace.__version__)"
+          .\.venv\Scripts\janus.exe --version
+          uv pip freeze --python .\.venv\Scripts\python.exe
+      - name: Verifier self-tests
+        run: .\.venv\Scripts\python.exe scripts/check_results.py --self-test
+      - name: Verify upstream checkpoint and calculate
+        run: |
+          $model = Join-Path $PWD 'reference.model'
+          curl.exe --fail --location --retry 2 --max-time 180 --output $model https://github.com/ACEsuit/mace-foundations/releases/download/mace_mp_0/2023-12-10-mace-128-L0_energy_epoch-249.model
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash -LiteralPath $model -Algorithm SHA256).Hash.ToLowerInvariant() -ne '2ddb079cee0e131eaaf6912ba581b394551ead283e95c99cfe78c605d10b5736') { throw 'Upstream checkpoint hash differs from recorded reference' }
+          .\.venv\Scripts\python.exe -c "from ase.build import bulk; from ase.io import write; a=bulk('Si','diamond',a=5.43,cubic=True); a.positions[0,0]+=0.15; write('silicon.xyz',a,format='extxyz')"
+          .\.venv\Scripts\janus.exe singlepoint --struct silicon.xyz --arch mace_mp --model $model --device cpu --out silicon-before.extxyz --no-tracker
+          .\.venv\Scripts\janus.exe geomopt --struct silicon.xyz --arch mace_mp --model $model --device cpu --fmax 0.05 --steps 100 --out silicon-after.extxyz --no-tracker
+          .\.venv\Scripts\python.exe scripts/check_results.py silicon-before.extxyz silicon-after.extxyz
