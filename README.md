@@ -48,7 +48,7 @@ A pretrained model is a ready-to-use approximation to a potential-energy surface
 
 ## 1. Install uv
 
-Open the Windows Start menu, search for **PowerShell**, and open it normally (not as administrator by default). This is where every command in this tutorial goes. Copy the command, paste it, then press Enter. Use one command at a time, in order, and wait for the PowerShell prompt to return before continuing. Do not type the terminal prompt itself. If the prompt starts with `>>>`, you are inside Python; type `exit()` to return to PowerShell.
+Open the Windows Start menu, search for **PowerShell**, and open it normally (not as administrator by default). [See the illustrated navigation steps](docs/visual-guide.md#1-open-powershell-and-get-uv). This is where every command in this tutorial goes. Copy the command, paste it, then press Enter. Use one command at a time, in order, and wait for the PowerShell prompt to return before continuing. Do not type the terminal prompt itself. If the prompt starts with `>>>`, you are inside Python; type `exit()` to return to PowerShell.
 
 ![Illustrated PowerShell prompt showing where to enter a command](docs/visuals/diagrams/terminal-anatomy.svg)
 
@@ -99,6 +99,10 @@ The managed-Python option was tested on our hosted Windows runner. You do not ne
 
 **Checkpoint:** Python reports version 3.12.x. Stop and resolve errors before continuing.
 
+![Example of actual Windows CI output when uv creates .venv](docs/visuals/diagrams/python-environment-output.svg)
+
+*Selected hosted Windows log lines, not a local screenshot. See [visual guide](docs/visual-guide.md#2-create-a-project-folder-and-python-environment).*
+
 ## 3. Install Janus-core and MACE
 
 Stay in the same folder. Install the tested Janus version and request CPU PyTorch:
@@ -109,6 +113,10 @@ uv pip check --python .\.venv\Scripts\python.exe
 .\.venv\Scripts\janus.exe --version
 .\.venv\Scripts\python.exe -c "import torch, ase, mace; print('PyTorch:', torch.__version__); print('CUDA build:', torch.version.cuda); print('ASE:', ase.__version__); print('MACE:', mace.__version__)"
 ~~~
+
+![Example of successful Janus installation and compatibility checks from Windows CI](docs/visuals/diagrams/dependency-install-output.svg)
+
+*Selected actual hosted Windows log lines, not a local screenshot. Counts and durations may differ.*
 
 **Checkpoint:** Janus reports 0.9.9, dependency checks pass, imports work and CUDA build is None. A CPU-only installation can print warnings about unavailable CUDA acceleration; it does not require a GPU. A `Traceback`, failed import or nonzero exit code is different: stop and use Troubleshooting. Downloads may take time. The exact transitive dependencies can change; save the resolved versions:
 
