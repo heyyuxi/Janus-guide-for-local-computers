@@ -6,7 +6,20 @@ A free, step-by-step guide to running machine-learned interatomic potentials on 
 
 No prior coding, Linux, machine learning or HPC experience is required for the introductory exercise. Start with a small CPU calculation on an ordinary laptop, then move toward your own research questions.
 
-> **Draft / validation pending:** Local environment preflight and the output verifier's synthetic tests have been completed. The Janus-core/MACE installation and reference calculation are still unverified. See [validation status](validation/STATUS.md) for evidence and open checks. Do not treat this guide as a verified compatibility matrix or research benchmark.
+> **Draft / partial validation:** A first end-to-end native Windows CPU run has passed on a prepared workstation. WSL setup, clean-machine installation and repeatability remain unverified. See [installation path audit](validation/INSTALLATION_PATH_AUDIT.md) and [validation status](validation/STATUS.md). The WSL walkthrough below is provisional.
+
+### Native Windows quick start (first-pass tested)
+
+If you already have uv and Python 3.12, open PowerShell in a new working folder and run:
+
+~~~powershell
+uv venv --python 3.12
+uv pip install --python .\.venv\Scripts\python.exe --torch-backend cpu 'janus-core[mace]==0.9.9'
+uv pip check --python .\.venv\Scripts\python.exe
+.\.venv\Scripts\janus.exe --version
+~~~
+
+For steps 4–7 below, replace `python` and `janus` with `.\.venv\Scripts\python.exe` and `.\.venv\Scripts\janus.exe`, respectively. Use `Get-ChildItem` to list output files and `Get-Content -TotalCount 2 silicon-before.extxyz` to inspect the header. The first test reused an existing Python interpreter and a cached model; a from-zero Windows tutorial is not yet validated. If uv is missing, see the [official uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
 
 ### Using an AI assistant?
 
@@ -20,7 +33,7 @@ New to everything? Begin with the Windows setup or Python setup below. Work thro
 
 | Your computer | Where to start |
 | --- | --- |
-| Windows 11 (x86-64), CPU | [Step 1: Windows setup](#1-set-up-ubuntu-on-windows) |
+| Windows 11 (x86-64), CPU | [Native Windows quick start](#native-windows-quick-start-first-pass-tested) (preferred candidate); WSL walkthrough below is provisional. |
 | Already using Ubuntu 24.04 (x86-64), including WSL | [Step 2: Prepare Python](#2-prepare-python) |
 | NVIDIA GPU | Complete the CPU tutorial first; GPU installation is a planned extension. |
 | macOS, native Windows, other Linux or AMD GPU | Not yet covered or tested by this guide. See the [official installation documentation](https://stfc.github.io/janus-core/user_guide/installation.html). |
@@ -205,7 +218,7 @@ python -c "from ase.io import read; a=read('silicon-before.extxyz'); b=read('sil
 python -c "from ase.io import read; import numpy as np; a=read('silicon-before.extxyz'); b=read('silicon-after.extxyz'); print('Max force before (eV/A):', np.linalg.norm(a.arrays['mace_mp_forces'], axis=1).max()); print('Max force after (eV/A):', np.linalg.norm(b.arrays['mace_mp_forces'], axis=1).max())"
 ~~~
 
-For this deliberately perturbed structure, the expected qualitative outcome is a lower energy and a final maximum force at or below 0.05 eV/angstrom (allow for minor floating-point differences). Check that the atom count and periodic cell remain unchanged. No exact numerical reference is claimed until a clean end-to-end test has been recorded.
+For this deliberately perturbed structure, the expected qualitative outcome is a lower energy and a final maximum force at or below 0.05 eV/angstrom (allow for minor floating-point differences). Check that the atom count and periodic cell remain unchanged. The first prepared native Windows run gave -42.856214 eV before and -42.953633 eV after, with final maximum force 0.044385 eV/angstrom; see the audit for exact results and limitations. These are observed values, not universal tolerances.
 
 If the keys are missing, inspect the stored properties with:
 
@@ -221,7 +234,7 @@ Do not silently substitute a different energy or force quantity.
 python check_results.py silicon-before.extxyz silicon-after.extxyz
 ~~~
 
-The script prints a JSON report with energy, maximum atomic force and PASS/FAIL, and returns a nonzero exit code on failure. It checks the fixed-cell eight-silicon-atom teaching example only. To test its decision logic without any extra Python packages, run `python check_results.py --self-test`. The ten synthetic tests have passed locally; the actual ASE/Janus file-reading path has not yet been tested. A PASS does not establish the model identity, physical accuracy, or suitability for your own research; confirm these separately.
+The script prints a JSON report with energy, maximum atomic force and PASS/FAIL, and returns a nonzero exit code on failure. It checks the fixed-cell eight-silicon-atom teaching example only. To test its decision logic without any extra Python packages, run `python check_results.py --self-test`. The ten synthetic tests and the first real native Windows ASE/Janus file-reading test have passed. A PASS does not establish the model identity, physical accuracy, or suitability for your own research; confirm these separately.
 
 To inspect your files in Windows File Explorer, run the following in Ubuntu:
 
