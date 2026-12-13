@@ -17,18 +17,22 @@ Goal: make the verified CPU reference exercise approachable to a first-time Wind
 | terminal-anatomy.svg | Created: clearly labeled illustration |
 | reference-result.svg | Created: observed numerical evidence, rounded |
 
+| open-powershell-steps.svg | Created: illustrated navigation; not a Start-menu screenshot |
+| python-environment-output.svg | Created: selected actual Windows CI log lines |
+| dependency-install-output.svg | Created: selected actual Windows CI log lines |
+
 ## Phase V2 — real screenshots (in progress)
 
 Use a clean, dedicated Windows tutorial session. Capture actual application UI and command output; never depict a reconstructed terminal as a real screenshot. Reuse existing environment and saved output when appropriate; do not uninstall working tools simply to capture an installation.
 
 | Priority | Asset (PNG) | Capture / annotation |
 | --- | --- | --- |
-| P0 | step-01-open-powershell | Start search for PowerShell; show ordinary launch, not administrator |
+| P0 | step-01-open-powershell | Interim: illustrated navigation added; genuine Start-menu capture pending |
 | P0 | step-02-uv-version | Captured and reviewed: real version check and returning demo prompt |
 | P1 | step-03-install-uv | Actual WinGet installation on a fresh approved environment; note untested until captured |
 | P0 | step-04-create-folder | Captured: actual Test-Path before/after and creation of a demo subfolder; existing-folder True branch now captured separately; Get-Location not captured |
-| P0 | step-05-create-venv | Managed Python creation and Python 3.12.x output |
-| P0 | step-06-install-janus | Partial: actual post-install dependency / CPU check captured; installation itself pending |
+| P0 | step-05-create-venv | Interim: diagram with actual hosted Windows creation log; local screenshot pending |
+| P0 | step-06-install-janus | Partial: actual post-install check plus selected hosted installation log diagram; installation recording pending |
 | P0 | step-07-janus-version | Captured and reviewed: Janus 0.9.9 and Python 3.12.4; CPU check captured separately |
 | P1 | step-08-generate-structure | Captured: newly generated input and atom count 8 |
 | P0 | step-09-model-check | Captured and reviewed: complete SHA256 on previously downloaded official file; fresh download not captured |
@@ -64,6 +68,8 @@ Capture or clearly label an illustration for uv not recognized, existing folder,
 Batch 3 capture record (2026-12-14 local date): commit `694027a993988403bd9e31cf3e4244467a249813` adds five reviewed 785 × 408 PNGs. A new single-point calculation in the existing demo subfolder completed with exit code 0; routine log lines were omitted. Actual output filenames were listed. Test-Path was executed in the correct folder and in its parent to demonstrate True/False, and on an existing example folder to demonstrate the collision check without deleting or overwriting anything. Existing dependency check returned 100 compatible packages; PyTorch reported 2.15.0+cpu and CUDA build None. Generic demo prompts do not expose personal paths. No new dependency installation, new virtual environment or unrelated desktop capture. The five files were visually inspected before upload. First-time installation and other error examples remain pending.
 
 ## Phase V5 — integration and acceptance
+
+Installation visuals supplement (2026-12-14 local date): the existing workstation has a uv-managed Python 3.13.5, not a uv-managed 3.12. Rather than download another interpreter solely for a picture, we used the existing successful hosted Windows CI run 49141878464 (job 151168497684) to reproduce selected actual output lines in two clearly labeled SVG teaching diagrams. The PowerShell navigation diagram is schematic and makes no claim about actual Windows UI pixels. No additional interpreter or dependencies installed; no files deleted on the workstation. The real fresh WinGet and human onboarding gaps remain open. The prior PR head c7e31029b9eac03ad19c74d1647be9a9b08ba0e5 also passed CI (run 49146283682).
 
 - One screenshot / diagram, one teaching point. Use readable terminal font and tight crop; avoid tiny command text.
 - Use consistent widths and annotation colors. Do not rely on color alone: add labels or arrows, and meaningful alt text. Avoid decorative visuals that displace instructions.
