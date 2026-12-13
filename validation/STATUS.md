@@ -71,6 +71,7 @@ The hosted runner used an explicit verified checkpoint path, whereas the local t
 - [x] Initial visual guide structure and three explanatory diagrams; see [visual plan](VISUAL_ONBOARDING_PLAN.md).
 - [x] First four actual PowerShell success-state screenshots captured, reviewed and integrated.
 - [x] Second batch: three real PowerShell screenshots and a staged verifier GIF, source frames reviewed.
+- [x] Third batch: five real PowerShell captures including single-point, dependency check, result listing and two folder troubleshooting examples.
 - [ ] Remaining installation/UI captures, additional motion demos, accessibility and render review.
 - [ ] First-time manual uv/WinGet onboarding and independent human beginner walkthrough.
 - [ ] Final tutorial consistency and release review, with limitations stated.
