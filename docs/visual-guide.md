@@ -46,6 +46,10 @@ Open Start, search for PowerShell and open it normally.
 
 *This capture shows the version checks, not the installation itself. Python patch versions may differ.*
 
+![Actual uv dependency check reporting compatible packages and CPU-only PyTorch](visuals/screenshots/step-06-dependency-check.png)
+
+*Check the installed dependencies: all packages compatible, PyTorch version ending in +cpu, and CUDA build None. This is a post-install check, not a capture of the installation process.*
+
 ## 4. Make a small silicon crystal
 
 **Do:** [Step 4 — create your first atomic structure](../README.md#4-create-your-first-atomic-structure).
@@ -65,6 +69,10 @@ Open Start, search for PowerShell and open it normally.
 ![Actual SHA256 calculation for the downloaded MACE-MP-0 small checkpoint](visuals/screenshots/step-09-model-check.png)
 
 *The test copy was named upstream-mace-small.model; your tutorial uses reference.model. Use the exact command and filename in the main tutorial.*
+
+![Actual single-point run completing with exit code zero and output file present](visuals/screenshots/step-10-singlepoint.png)
+
+*New single-point calculation in the dedicated demo subfolder. Routine logs are omitted; the paths differ from the tutorial. True confirms the output file exists; numerical verification comes later.*
 
 ## 6. Relax the atoms
 
@@ -92,14 +100,30 @@ Open Start, search for PowerShell and open it normally.
 
 [Watch the short verifier GIF](visuals/gifs/run-verifier.gif) — four captured stages from an actual command and output, with adjusted pauses (10.4 seconds, looping). The static screenshot above is the non-animated alternative.
 
+![Actual PowerShell file listing of silicon input, before and after structures, and Janus logs](visuals/screenshots/results-folder-terminal.png)
+
+*Result files in the demo folder. The full tutorial folder also contains its environment, checkpoint and verifier. This is a terminal listing, not a File Explorer screenshot.*
+
 ## 8. Return tomorrow
 
 **Do:** [Step 8 — return tomorrow](../README.md#8-return-tomorrow--run-your-own-calculation). Reopen PowerShell, return to your tutorial folder and reuse the environment. [Keep results and clean up safely](../README.md#what-to-keep-and-how-to-stop-using-the-environment).
 
 ## Stuck?
 
+### The tutorial folder already exists
+
+![Actual Test-Path result True for an existing example folder](visuals/screenshots/error-folder-exists.png)
+
+True means the folder exists, not that you should overwrite it. Resume your own previous tutorial or choose a different unused folder name. See [Step 2](../README.md#2-create-your-python-environment).
+
+### Janus cannot find your input file
+
+![Actual Test-Path result True in the correct demo directory and False in its parent](visuals/screenshots/error-wrong-folder.png)
+
+The same command can return different results depending on your current folder. Use the working-directory checks in the [troubleshooting table](../README.md#troubleshooting). Do not regenerate files blindly or reinstall your software.
+
 [Find your error in the troubleshooting table](../README.md#troubleshooting). Do not continue past a failed checkpoint. If asking an AI for help, share the command and error after removing private information; see [agent instructions](../AGENTS.md).
 
 ## Visual coverage
 
-This visual guide has three original explanatory diagrams, seven real PowerShell screenshots and one staged verifier GIF. Fresh installation, Start-menu / File Explorer captures and other motion demos are not yet included. Their prioritized capture plan is [here](../validation/VISUAL_ONBOARDING_PLAN.md). The text instructions remain available throughout; no image or animation is required to complete the exercise.
+This visual guide has three original explanatory diagrams, twelve real PowerShell screenshots and one staged verifier GIF, including two folder-related troubleshooting examples. Fresh installation, Start-menu / File Explorer captures and other motion demos are not yet included. Their prioritized capture plan is [here](../validation/VISUAL_ONBOARDING_PLAN.md). The text instructions remain available throughout; no image or animation is required to complete the exercise.
