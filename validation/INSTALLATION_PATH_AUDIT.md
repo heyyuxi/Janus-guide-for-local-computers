@@ -6,7 +6,7 @@ Decision: do not designate WSL as the default until a native Windows route has b
 
 | Path | Purpose | Evidence status |
 | --- | --- | --- |
-| Windows + uv | Primary local candidate | First end-to-end reference run PASS (prepared workstation) |
+| Windows + uv | Primary local candidate | Two reference runs PASS (same prepared workstation) |
 | WSL2 + uv | Local fallback | Pending |
 | WSL2 + apt/venv/pip | Existing draft | Preflight blocked by missing ensurepip support |
 | Official Janus notebooks / Colab | Optional browser introduction | Upstream reuse candidate; not a local workflow |
@@ -33,7 +33,7 @@ The virtual environment was created successfully without administrator elevation
 
 ## Native Windows reference result
 
-The README's original commands were executed using the virtual environment's Windows executables. Single-point command: 19.3903 s; geometry optimization command: 9.8049 s, LBFGS reached the force target at iteration 10. Both exited successfully. Model log identified the cached checkpoint `20231210mace128L0_energy_epoch249model`, float64 CPU. Cache provenance and SHA256 are not yet verified; do not distribute the checkpoint. Model-loading and deprecated TorchScript warnings were observed; use only trusted upstream checkpoints.
+The README's original commands were executed using the virtual environment's Windows executables. Single-point command: 19.3903 s; geometry optimization command: 9.8049 s, LBFGS reached the force target at iteration 10. Both exited successfully. Model log identified the cached checkpoint `20231210mace128L0_energy_epoch249model`, float64 CPU. The initial cache provenance was uncertain; subsequent direct upstream download and hash comparison are recorded below. Do not distribute the checkpoint. Model-loading and deprecated TorchScript warnings were observed; use only trusted upstream checkpoints.
 
 The exact verifier from commit 6d7d4891efad15a308b477121b6830d03adeb00c read the actual output files and returned:
 
@@ -41,4 +41,20 @@ The exact verifier from commit 6d7d4891efad15a308b477121b6830d03adeb00c read the
 {"status":"PASS","energy_before_eV":-42.8562140024699,"energy_after_eV":-42.95363346335132,"max_force_before_eV_per_A":1.33099354,"max_force_after_eV_per_A":0.04438463,"errors":[]}
 ```
 
-First-pass verdict: native Windows is now the leading candidate, not a proven universally best path. Cold installation, independently sourced model download, repeated run and other platforms remain untested. These values are one observed reference, not a cross-platform acceptance tolerance or model accuracy benchmark.
+First-pass verdict: native Windows is now the leading candidate, not a proven universally best path. Cold installation and other platforms remain untested. A repeat run and upstream checkpoint byte comparison are recorded below. These values are one observed reference, not a cross-platform acceptance tolerance or model accuracy benchmark.
+
+## Repeat run and upstream checkpoint check (2026-12-14 local date)
+
+Reused the same native Windows virtual environment, created a new repeat-01 working subdirectory, regenerated the input and ran the original two CLI commands and verifier. The process exited 0 (remote runtime 21.76 s, including release metadata query, setup and verification; not a standalone performance benchmark). LBFGS again converged at iteration 10. The verifier returned the exact same four displayed floating-point values as the first run and no errors. This establishes same-environment repeatability for this example, not independent-machine reproducibility.
+
+Official release: https://github.com/ACEsuit/mace-foundations/releases/tag/mace_mp_0 . The upstream MACE source maps small to the corresponding ACEsuit release asset. The release metadata reported 32,581,838 bytes and no published digest. Downloaded the asset directly from https://github.com/ACEsuit/mace-foundations/releases/download/mace_mp_0/2023-12-10-mace-128-L0_energy_epoch-249.model into the test root, without executing that new download. Both the fresh download and the cached checkpoint had SHA256:
+
+```text
+2ddb079cee0e131eaaf6912ba581b394551ead283e95c99cfe78c605d10b5736
+```
+
+Hash comparison returned MATCH=True, exit 0. This is our independently measured digest of the official release download, not an upstream-signed checksum. The reference calculations used the byte-identical cache. Do not disable PyTorch security settings to load arbitrary model files.
+
+## Storage
+
+Prior to this repeat, the Windows test root contained approximately 1000.35 MiB of logical file sizes (including the single venv); WSL test remnants totalled 44 KiB. Shared MACE cache was 318.29 MiB and uv's incremental physical cache cost was not measured. The repeat reused the same venv; the comparison download added approximately 31.07 MiB plus small repeat outputs. No shared caches were removed. Follow the lifecycle policy in AGENTS.md.
