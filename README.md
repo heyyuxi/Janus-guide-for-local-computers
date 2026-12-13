@@ -10,6 +10,10 @@ A free, step-by-step guide for chemistry, materials science and physics students
 
 ## Start here
 
+**Prefer pictures to long instructions?** [Open the visual guide](docs/visual-guide.md) for a short step-by-step companion. The numbered commands below remain the single source of truth.
+
+![Five stages of your first simulation: setup, install, prepare, calculate, check](docs/visuals/diagrams/workflow-overview.svg)
+
 | Your computer | Where to start |
 | --- | --- |
 | Windows 11 (x86-64) | Follow Steps 1–8 below in order. |
@@ -26,6 +30,10 @@ Share this repository with your assistant and ask it to read [AGENTS.md](AGENTS.
 
 You will create a tiny silicon crystal, calculate its energy and atomic forces, then relax the atoms without changing the crystal cell. At the end, you will compare two saved results and check whether the largest force is below the chosen threshold. No programming or model training is required.
 
+![Observed reference energy and force before and after relaxation](docs/visuals/diagrams/reference-result.svg)
+
+*Observed reference results, rounded. PASS indicates workflow convergence, not universal scientific accuracy.*
+
 ## What you are installing
 
 | Tool | What it does |
@@ -41,6 +49,10 @@ A pretrained model is a ready-to-use approximation to a potential-energy surface
 ## 1. Install uv
 
 Open the Windows Start menu, search for **PowerShell**, and open it normally (not as administrator by default). This is where every command in this tutorial goes. Copy the command, paste it, then press Enter. Use one command at a time, in order, and wait for the PowerShell prompt to return before continuing. Do not type the terminal prompt itself. If the prompt starts with `>>>`, you are inside Python; type `exit()` to return to PowerShell.
+
+![Illustrated PowerShell prompt showing where to enter a command](docs/visuals/diagrams/terminal-anatomy.svg)
+
+*Illustration, not a screenshot. Your prompt may look different.*
 
 Check whether uv is already installed:
 
