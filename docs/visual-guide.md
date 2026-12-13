@@ -2,7 +2,7 @@
 
 **See what to do. Copy the command. Check what happened.**
 
-For Windows 11 (x64), CPU only. No Linux, programming experience or model training required. The [main tutorial](../README.md) is the single source for executable commands; open its linked step when you are ready to copy them.
+For Windows 11 (x64), CPU only. No Linux, programming experience or model training required. The [illustrated main tutorial](../README.md) is the complete, recommended path: its commands and core pictures are on the same page. Use this companion only when you want extra screenshots, a short animation or troubleshooting examples.
 
 ![Five stages: setup, install, prepare, calculate, check](visuals/diagrams/workflow-overview.svg)
 
