@@ -30,3 +30,8 @@ This is an independent beginner-first educational repository for Janus-core and 
 - Remove only confirmed project-owned disposable files after their purpose is complete and within the user's authorization. Respect deletion approval requirements. Do not remove ambiguous or preexisting environments, even if they appear unused. Report retained files and any cleanup blockers.
 
 - When the installation path changes, audit the entire README, setup steps, troubleshooting, platform-specific commands, agent instructions and validation claims for consistency. Distinguish manual first-time onboarding from hosted CI provisioning.
+
+## Visual onboarding
+
+- Follow [the visual onboarding plan](validation/VISUAL_ONBOARDING_PLAN.md). Keep README commands canonical; link from the visual companion instead of copying a divergent procedure.
+- Distinguish actual screenshots, reconstructed illustrations and measured reference charts. Do not invent UI captures, redact personal information, and keep text alternatives. Review image links and file sizes before publication.
