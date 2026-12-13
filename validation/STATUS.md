@@ -80,6 +80,6 @@ The hosted runner used an explicit verified checkpoint path, whereas the local t
 - [x] Candidate technical and consistency review, including archived-output verification in [CI run 49147466843](https://github.com/heyyuxi/janus-mace-for-beginners/actions/runs/49147466843), with limitations in [RC review](RELEASE_CANDIDATE.md).
 - [ ] Final release decision; independent beginner walkthrough still outstanding.
 - [x] Preserve original local input/output structures, installed version inventory, and sanitized logs/summaries in [reference evidence](evidence/windows-local-reference/README.md).
-- [ ] Clean confirmed disposable local test artifacts after evidence verification and explicit cleanup approval; shared caches remain untouched.
+- [x] Dedicated Windows validation root removed after explicit approval and successful archived-evidence CI. Root absence verified; shared uv cache, MACE cache and managed Python remain present. Measured C: free-space increase: 168,587,264 bytes (~160.8 MiB). Ambiguous WSL artifacts excluded.
 
 No scientific accuracy claim is made. The verifier checks workflow invariants, not the suitability of the model for arbitrary materials.
