@@ -28,10 +28,13 @@ Opened the exact candidate README on GitHub using an isolated, unauthenticated h
 
 Visually inspected the title area and a representative calculation section. The mobile article and images fit their viewport; code blocks retain their own horizontal scrolling and visible copy controls. The attempted Step 7 scroll capture landed in Step 5 (scroll/layout adjustment), so this is a sampled review, not a claim of full section-by-section visual inspection. No physical phone or assistive technology test performed. Added a copy-button and screenshot enlargement tip in the README. The temporary browser profile and screenshots are confined to the existing project test root, not published.
 
+## Cleanup completed
+
+After explicit user approval and successful CI run 49147942162 at commit c51e6cea5be8a3cd8c589c0aa30234bd7af55918, removed only the dedicated Windows test root. Before deletion the exact root path and expected top-level entries were checked; no reparse points were found. The deletion returned exit code 0 and the root no longer exists. C: free space increased from 113,343,815,680 to 113,512,402,944 bytes (168,587,264 bytes, approximately 160.8 MiB). Shared uv and MACE caches and managed Python remain present. Earlier ambiguous WSL files were not removed. No claim is made that the entire logical directory size was physically reclaimed.
+
 ## Outstanding
 
 - Independent first-time WinGet and human beginner walkthrough. No observed user-completion rate or time-to-first-result claim. Real physical mobile-device testing and full interactive accessibility review remain open.
-- Local test root cleanup after explicit approval. At the read-only inventory the Windows test root contained 1,081,877,605 logical bytes (~1.01 GiB), including the single virtual environment, model comparison file, outputs and temporary capture material. Logical size is not necessarily physically reclaimable because package caches can share storage. Do not remove global caches or other environments. The earlier ambiguous WSL home .venv is excluded from automatic cleanup.
 - Review and merge via protected main only after the candidate scope and known limitations are accepted. Do not mark a stable release or completed human validation prematurely.
 
 Additional GUI recordings, other platforms and more GIFs are optional follow-up work rather than reasons to expand the current candidate indefinitely.
