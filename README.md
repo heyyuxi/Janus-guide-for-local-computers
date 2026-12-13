@@ -60,6 +60,10 @@ Check whether uv is already installed:
 uv --version
 ~~~
 
+![Actual PowerShell output: uv 0.10.4](docs/visuals/screenshots/step-02-uv-version.png)
+
+*Actual output in a dedicated demo window. Your version and prompt can differ.*
+
 If you see a version number (for example `uv 0.10.4`), uv is already available; skip the installation command. This tutorial was tested with uv 0.10.4. Newer versions may work but are not individually certified. If Windows does not recognize uv, use WinGet:
 
 ~~~powershell
@@ -242,6 +246,10 @@ Stop if the download fails. Then run:
 ~~~powershell
 .\.venv\Scripts\python.exe check_results.py silicon-before.extxyz silicon-after.extxyz
 ~~~
+
+![Actual verifier output: PASS, four energy and force values and no errors](docs/visuals/screenshots/step-12-pass-output.png)
+
+*Actual PowerShell verifier output from the saved reference calculation. The long command may wrap in your terminal.*
 
 The download is pinned to the tested verifier revision. The script prints a JSON report with energy, maximum atomic force and PASS/FAIL, and returns a nonzero exit code on failure. It checks the fixed-cell eight-silicon-atom teaching example only. To test its decision logic without any extra Python packages, run `.\.venv\Scripts\python.exe check_results.py --self-test`. The ten synthetic tests and three real Windows ASE/Janus file-reading tests have passed. A PASS does not establish the model identity, physical accuracy, or suitability for your own research; confirm these separately.
 
