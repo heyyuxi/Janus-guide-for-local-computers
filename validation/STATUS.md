@@ -1,16 +1,18 @@
 # Validation status
 
-This document distinguishes observed results, planned tests, and scientific limitations.
+## Current decision
+
+Native Windows 11 (x86-64) + uv is the main CPU beginner path. Two local runs and one independently provisioned hosted Windows run reproduced the reference values. WSL is an optional, unverified route. See [installation audit](INSTALLATION_PATH_AUDIT.md) for detailed evidence and caveats.
 
 ## Target reference workflow
 
-- Platform: Windows 11 / Ubuntu 24.04 under WSL2; x86-64; CPU.
+- Platform: native Windows x86-64 CPU; WSL2 is an optional separate candidate.
 - Python: 3.12; Janus-core: 0.9.9; model: MACE-MP-0 small (mace_mp / small).
 - Input: eight-atom periodic cubic silicon cell, lattice parameter 5.43 angstrom, first atom displaced by 0.15 angstrom along x.
 - Geometry optimization: fixed cell, fmax 0.05 eV/angstrom, at most 100 steps.
 - Acceptance: finite total energies and forces; same eight Si atoms and periodic cell; initial maximum force above target, lower final total energy, final maximum force within target plus 1e-6 eV/angstrom; logs confirm model and convergence.
 
-## Observed local preflight (2026-12-14, local date)
+## Historical WSL preflight (2026-12-14, local date)
 
 | Check | Observed result |
 | --- | --- |
@@ -22,7 +24,7 @@ This document distinguishes observed results, planned tests, and scientific limi
 | PyPI connectivity | HTTP 200 |
 | Virtual environment creation | FAILED: ensurepip unavailable |
 | Package query | python3-venv / python3.12-venv not installed; python3-pip not found |
-| System package repair | Pending administrator approval / successful execution |
+| System package repair | Deferred; no repair required for native Windows |
 | CPU PyTorch / Janus-core installation | Not run |
 | Reference single point / optimization | Not run |
 | Numerical reference and performance | Not measured |
@@ -39,24 +41,33 @@ OK
 Exit code: 0
 ```
 
-The tests cover a valid synthetic case and rejection of changed cell, energy increase, missing forces, inadequate initial force, nonfinite energy, nonfinite forces, nonperiodic boundary, lack of convergence, and wrong species. The test duration is the unit-test runner's reported duration, not an installation or simulation benchmark. Actual extxyz reading and MACE output verification remain pending.
+The tests cover a valid synthetic case and rejection of changed cell, energy increase, missing forces, inadequate initial force, nonfinite energy, nonfinite forces, nonperiodic boundary, lack of convergence, and wrong species. The test duration is the unit-test runner's reported duration, not an installation or simulation benchmark. Actual extxyz reading and MACE output verification subsequently passed on native Windows.
+
+
+
+## Hosted Windows confirmation
+
+GitHub Actions [run 49140639609](https://github.com/heyyuxi/janus-mace-for-beginners/actions/runs/49140639609), job 151164510694, completed successfully on 2026-12-13 UTC (2026-12-14 local date). The windows-2025 runner used a fresh uv-managed CPython 3.12.12 environment, with persistent uv caching disabled, Janus 0.9.9, ASE 3.30.0, MACE 0.3.17 and PyTorch 2.15.0+cpu. The job log confirms all ten synthetic tests passed, the official checkpoint hash check succeeded, LBFGS converged at iteration 10, and the actual-file verifier returned PASS.
+
+| Quantity | Local (both runs) | Hosted Windows |
+| --- | --- | --- |
+| Initial energy (eV) | -42.8562140024699 | -42.8562140024699 |
+| Final energy (eV) | -42.95363346335132 | -42.95363346335132 |
+| Initial max force (eV/angstrom) | 1.33099354 | 1.33099354 |
+| Final max force (eV/angstrom) | 0.04438463 | 0.04438463 |
+
+The hosted runner used an explicit verified checkpoint path, whereas the local tutorial used the small model alias. This is independent-environment evidence for the numerical workflow, not a physical beginner-machine test. CI provisions uv via an action rather than WinGet; the manual install prompts and first-time user walkthrough remain untested. Exact equality here is observed, not a general tolerance requirement.
+
 
 ## Release gate
 
-- [ ] Execute the documented installation in a new virtual environment.
-- [ ] Record dependency versions and exact model/checkpoint provenance.
-- [ ] Run the single point and fixed-cell geometry optimization.
-- [ ] Run the output verifier on actual files and review the optimizer log.
-- [ ] Save sanitized results and timing with hardware and software details.
-- [ ] Repeat the reference calculation from a fresh working directory.
-- [ ] Review the tutorial with a beginner or record that usability testing remains pending.
+- [x] Create isolated native Windows environment and run dependency checks.
+- [x] Record core software versions, official model provenance and observed SHA256.
+- [x] Run single point, fixed-cell geometry optimization and actual-file verifier.
+- [x] Repeat from a fresh working directory with the same environment.
+- [x] Independently provision Python and run the reference workflow on hosted Windows.
+- [ ] First-time manual uv/WinGet onboarding and beginner walkthrough.
+- [ ] Final tutorial consistency and release review, with limitations stated.
+- [ ] Preserve necessary evidence and clean confirmed disposable local test artifacts.
 
-The verifier's synthetic self-tests only exercise its numerical decision logic. They do not establish that Janus-core, MACE, ASE output parsing or installation work. No platform or scientific model accuracy is certified by this preflight.
-
-## Native Windows first-pass result (2026-12-14 local date)
-
-See [installation path audit](INSTALLATION_PATH_AUDIT.md) for the successful native Windows CPU run, resolved versions, timings and real verifier output. This is distinct from the WSL preflight table above. The native Windows calculation and actual-file verification have passed once; cold setup, checkpoint provenance, repeatability and beginner walkthrough remain open. The WSL system repair is deferred pending path selection.
-
-## Repeatability and checkpoint evidence
-
-A second native Windows run in a fresh working subdirectory using the same environment reproduced all four verifier values exactly and passed at iteration 10. Direct official release download and cached model SHA256 matched; details in the [audit](INSTALLATION_PATH_AUDIT.md). The upstream release did not publish a digest, so the hash is our observed digest. Cold installation, independent hardware, CI and beginner walkthrough remain open.
+No scientific accuracy claim is made. The verifier checks workflow invariants, not the suitability of the model for arbitrary materials.
