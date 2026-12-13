@@ -52,3 +52,7 @@ The tests cover a valid synthetic case and rejection of changed cell, energy inc
 - [ ] Review the tutorial with a beginner or record that usability testing remains pending.
 
 The verifier's synthetic self-tests only exercise its numerical decision logic. They do not establish that Janus-core, MACE, ASE output parsing or installation work. No platform or scientific model accuracy is certified by this preflight.
+
+## Native Windows first-pass result (2026-12-14 local date)
+
+See [installation path audit](INSTALLATION_PATH_AUDIT.md) for the successful native Windows CPU run, resolved versions, timings and real verifier output. This is distinct from the WSL preflight table above. The native Windows calculation and actual-file verification have passed once; cold setup, checkpoint provenance, repeatability and beginner walkthrough remain open. The WSL system repair is deferred pending path selection.
