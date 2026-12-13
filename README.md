@@ -288,6 +288,8 @@ Close PowerShell when finished; nothing needs to run in the background. Keep `si
 
 ## Troubleshooting
 
+[See actual examples of existing-folder and wrong-working-directory checks](docs/visual-guide.md#stuck) in the visual guide.
+
 | What you see | What to check |
 | --- | --- |
 | uv is not recognized | Install uv using Step 1, then close and reopen PowerShell. |
