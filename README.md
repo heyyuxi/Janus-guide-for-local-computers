@@ -2,152 +2,98 @@
 
 **Your first atomistic simulation starts here — with or without AI.**
 
-A free, step-by-step guide to running machine-learned interatomic potentials on your own computer. Written for chemistry, materials science and physics students and researchers who are new to computational tools.
+A free, step-by-step guide for chemistry, materials science and physics students and researchers who are new to computational tools.
 
-No prior coding, Linux, machine learning or HPC experience is required for the introductory exercise. Start with a small CPU calculation on an ordinary laptop, then move toward your own research questions.
+**Windows users: stay in Windows.** No Ubuntu, WSL, Docker, GPU, Linux commands, or separately installed Anaconda is required for the main tutorial. You will use PowerShell and uv to set up an isolated Python environment and run a small CPU calculation.
 
-> **Draft / partial validation:** A first end-to-end native Windows CPU run has passed on a prepared workstation. WSL setup, clean-machine installation and repeatability remain unverified. See [installation path audit](validation/INSTALLATION_PATH_AUDIT.md) and [validation status](validation/STATUS.md). The WSL walkthrough below is provisional.
-
-### Native Windows quick start (first-pass tested)
-
-If you already have uv and Python 3.12, open PowerShell in a new working folder and run:
-
-~~~powershell
-uv venv --python 3.12
-uv pip install --python .\.venv\Scripts\python.exe --torch-backend cpu 'janus-core[mace]==0.9.9'
-uv pip check --python .\.venv\Scripts\python.exe
-.\.venv\Scripts\janus.exe --version
-~~~
-
-For steps 4–7 below, replace `python` and `janus` with `.\.venv\Scripts\python.exe` and `.\.venv\Scripts\janus.exe`, respectively. Use `Get-ChildItem` to list output files and `Get-Content -TotalCount 2 silicon-before.extxyz` to inspect the header. The first test reused an existing Python interpreter and a cached model; a from-zero Windows tutorial is not yet validated. If uv is missing, see the [official uv installation guide](https://docs.astral.sh/uv/getting-started/installation/).
-
-### Using an AI assistant?
-
-Share this repository with your AI assistant or coding agent. Ask it to read [AGENTS.md](AGENTS.md), the current [validation status](validation/STATUS.md), and the tutorial. It should check your hardware, explain the installation, respect permissions, run the reference example in an isolated environment, and verify actual outputs without inventing results. You can also follow every step yourself.
+> **Draft / partial validation:** Two native Windows CPU runs passed on the same prepared workstation, and the cached model matched the official release download by SHA256. Fresh setup on a hosted Windows runner and the complete from-zero beginner walkthrough remain separate validation tasks. See [evidence](validation/INSTALLATION_PATH_AUDIT.md) and [status](validation/STATUS.md).
 
 ## Start here
 
-New to everything? Begin with the Windows setup or Python setup below. Work through the numbered steps in order and check your results before continuing.
-
-**Learning path:** [Set up your computer](#1-set-up-ubuntu-on-windows) → [Prepare Python](#2-prepare-python) → [Install Janus and MACE](#3-install-janus-core-and-mace) → [Build a structure](#4-create-your-first-atomic-structure) → [Calculate energy](#5-run-your-first-energy-calculation) → [Relax the structure](#6-run-your-first-geometry-optimization) → [Check your results](#7-check-what-you-calculated) → [Use your own structure](#8-return-tomorrow--run-your-own-calculation).
-
 | Your computer | Where to start |
 | --- | --- |
-| Windows 11 (x86-64), CPU | [Native Windows quick start](#native-windows-quick-start-first-pass-tested) (preferred candidate); WSL walkthrough below is provisional. |
-| Already using Ubuntu 24.04 (x86-64), including WSL | [Step 2: Prepare Python](#2-prepare-python) |
-| NVIDIA GPU | Complete the CPU tutorial first; GPU installation is a planned extension. |
-| macOS, native Windows, other Linux or AMD GPU | Not yet covered or tested by this guide. See the [official installation documentation](https://stfc.github.io/janus-core/user_guide/installation.html). |
+| Windows 11 (x86-64) | Follow Steps 1–8 below in order. |
+| Already using Linux or specifically need WSL | [Optional WSL / Ubuntu walkthrough](docs/wsl.md) (provisional, not required). |
+| macOS, other platforms, GPU acceleration | Not yet verified by this project. See [upstream installation instructions](https://stfc.github.io/janus-core/user_guide/installation.html). |
 
-Allow several GB of free disk space for Linux, Python packages and model weights (10–20 GB of free space is a conservative starting allowance, not a measured requirement). An internet connection and, for initial WSL setup, permission to enable Windows features are required. A laptop with 8 GB RAM may be able to run this tiny example, but this has not been tested; 16 GB is a more comfortable starting point. Larger simulations can require substantially more memory.
+An internet connection and several GB of free disk space are recommended. The prepared Windows test environment contained roughly 1 GiB of logical file sizes, excluding shared caches and Python itself; a fresh installation may need additional space. 8 GB RAM has not been tested; 16 GB is a conservative starting suggestion, not a measured minimum. Larger simulations require different resources.
+
+### Using an AI assistant?
+
+Share this repository with your assistant and ask it to read [AGENTS.md](AGENTS.md) and [validation status](validation/STATUS.md). It should explain each step, check your machine, respect permissions, preserve your existing files, and verify actual results. You can also do everything yourself.
 
 ## What you are installing
 
-- **WSL 2 / Ubuntu:** a Linux environment that runs inside Windows, without replacing Windows.
-- **Python:** the language used by the simulation packages.
-- **ASE (Atomic Simulation Environment):** handles atomic structures and file formats.
-- **MACE:** a machine-learned interatomic potential that predicts quantities such as energy and forces from atomic structures.
-- **Janus-core:** a toolkit that lets you use MACE and other potentials for calculations such as geometry optimization and molecular dynamics. You will use its command-line interface rather than write a simulation program.
+| Tool | What it does |
+| --- | --- |
+| uv | Installs or selects Python and manages isolated software environments. |
+| Python 3.12 | Runs the scientific software. uv can obtain it for you. |
+| Janus-core | Provides commands for atomistic simulations, including energy calculations and geometry optimization. |
+| MACE | Predicts energies and atomic forces using a pretrained machine-learned interatomic potential. |
+| PyTorch and ASE | Dependencies for numerical computation and atomic structures; installed automatically with Janus and MACE. |
 
-A pretrained model is like a ready-to-use approximation to a potential-energy surface. You do not need to train it yourself. The tutorial uses a small MACE-MP materials model, not an electronic-structure solver.
+A pretrained model is a ready-to-use approximation to a potential-energy surface, not an electronic-structure solver. No model training is needed.
 
-## 1. Set up Ubuntu on Windows
+## 1. Install uv
 
-Skip this section if you already have a working Ubuntu 24.04 environment. On an existing WSL installation, do not reinstall or unregister your distribution.
+Open the Windows Start menu, search for **PowerShell**, and open it normally (not as administrator by default). This is where every command in this tutorial goes. Copy the command, paste it, then press Enter. Do not include the terminal prompt.
 
-**Where to type:** Windows PowerShell, not Python. Open Start, search for PowerShell, right-click, select **Run as administrator**.
-
-Check whether WSL is already installed:
-
-~~~powershell
-wsl --list --verbose
-~~~
-
-If Ubuntu 24.04 is not installed, run:
+Check whether uv is already installed:
 
 ~~~powershell
-wsl --install -d Ubuntu-24.04
+uv --version
 ~~~
 
-Restart Windows if requested. Open **Ubuntu 24.04** from the Start menu. On first launch, create a Linux username and password. Password characters are invisible when typed; that is normal. Keep this password.
+If you see a version number, skip the installation command. If Windows does not recognize uv, use WinGet:
 
-**Checkpoint:** You should now see an Ubuntu terminal with a prompt resembling yourname@computer:~$. From PowerShell, you can check that your Ubuntu distribution is running as WSL version 2 using the list command above.
-
-If this fails, use [Microsoft's official WSL instructions](https://learn.microsoft.com/windows/wsl/install), especially the troubleshooting guidance. On a managed university computer you may need IT assistance.
-
-## 2. Prepare Python
-
-**Where to type from now on:** Ubuntu terminal (not PowerShell, not the Python interactive prompt). Copy only the commands in the code blocks and press Enter. If a command fails, do not continue to the next step until it is resolved.
-
-Install the system tools:
-
-~~~bash
-sudo apt update
-sudo apt install -y python3 python3-venv python3-pip
-python3 --version
+~~~powershell
+winget install --id=astral-sh.uv -e
 ~~~
 
-Ubuntu 24.04 normally provides Python 3.12. This guide targets that version.
+Review any installation prompts. Close and reopen PowerShell, then run `uv --version` again. If WinGet is not available or your computer is managed by your institution, see [official uv installation options](https://docs.astral.sh/uv/getting-started/installation/) or ask IT. Do not bypass security controls. This WinGet onboarding step is documented upstream but has not been tested on a fresh user machine by this project.
 
-Create a working folder in the Linux home directory (avoiding /mnt/c for this exercise), then create a virtual environment:
+## 2. Create your Python environment
 
-~~~bash
-mkdir -p ~/janus-tutorial
-cd ~/janus-tutorial
-python3 -m venv .venv
-source .venv/bin/activate
+Use a new folder. If the name already exists, choose a new name and use it consistently throughout the tutorial. Do not overwrite an existing environment.
+
+~~~powershell
+New-Item -ItemType Directory -Path "$HOME\janus-tutorial"
+Set-Location "$HOME\janus-tutorial"
+uv venv --python 3.12
+.\.venv\Scripts\python.exe --version
 ~~~
 
-A virtual environment keeps the packages for this project separate from your system Python and other projects.
+uv can use an existing compatible Python or download one if needed. A virtual environment (`.venv`) keeps this project's packages separate from other projects. We use the explicit Windows executable path so you do not need to activate an environment or change PowerShell execution policy.
 
-**If you see `ensurepip is not available`:** Python itself can be installed even when the Ubuntu package needed to initialize virtual environments is missing. This exact error occurred during local preflight. Complete the `sudo apt install` step above and retry in your tutorial directory. If the system requests an administrator password or approval, follow your institution's or computer's authorization process. Do not delete an existing environment or force installation into the system Python.
-
-**Checkpoint:**
-
-~~~bash
-which python
-python --version
-~~~
-
-The first command should show a path ending in janus-tutorial/.venv/bin/python. The prompt normally begins with (.venv). Do not use sudo pip or --break-system-packages.
+**Checkpoint:** Python reports version 3.12.x. Stop and resolve errors before continuing.
 
 ## 3. Install Janus-core and MACE
 
-Remain in the activated environment. First install the CPU build of PyTorch (the numerical engine MACE uses), then Janus-core with its MACE optional dependencies:
+Stay in the same folder. Install the tested Janus version and request CPU PyTorch:
 
-~~~bash
-python -m pip install --upgrade pip
-python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-python -m pip install 'janus-core[mace]==0.9.9'
+~~~powershell
+uv pip install --python .\.venv\Scripts\python.exe --torch-backend cpu 'janus-core[mace]==0.9.9'
+uv pip check --python .\.venv\Scripts\python.exe
+.\.venv\Scripts\janus.exe --version
+.\.venv\Scripts\python.exe -c "import torch, ase, mace; print('PyTorch:', torch.__version__); print('CUDA build:', torch.version.cuda); print('ASE:', ase.__version__); print('MACE:', mace.__version__)"
 ~~~
 
-This can involve large downloads and may take a while. Janus-core is pinned to the version used for the documentation review (0.9.9); the remaining packages are resolved by pip, so this is not a complete dependency lock. The CPU-only PyTorch install is intended to avoid unnecessary CUDA packages; verify the resulting build below.
+**Checkpoint:** Janus reports 0.9.9, dependency checks pass, imports work and CUDA build is None. Downloads may take time. The exact transitive dependencies can change; save the resolved versions:
 
-**Checkpoint:**
-
-~~~bash
-python -m pip check
-janus --version
-janus singlepoint --help
-janus geomopt --help
-python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA build:', torch.version.cuda)"
+~~~powershell
+uv pip freeze --python .\.venv\Scripts\python.exe | Set-Content -Encoding utf8 environment.txt
 ~~~
 
-You should see no broken dependency errors, Janus version 0.9.9 and the help screens. CUDA build: None is normal for CPU-only PyTorch. If it reports a CUDA build, CPU calculations can still work but the installed environment is not CPU-only.
-
-Save the exact resolved versions for reproducibility:
-
-~~~bash
-python -m pip freeze > environment.txt
-~~~
+Our prepared Windows test used uv 0.10.4, Python 3.12.4, PyTorch 2.15.0+cpu, ASE 3.30.0 and MACE 0.3.17. The installer and managed-Python download on a fresh beginner computer are not yet established by that test.
 
 ## 4. Create your first atomic structure
 
 You need an input structure before running a calculation. We will generate an eight-atom cubic diamond silicon cell using ASE, with one atom slightly displaced so that the geometry optimizer has something to do.
 
-~~~bash
-python -c "from ase.build import bulk; from ase.io import write; a = bulk('Si', 'diamond', a=5.43, cubic=True); a.positions[0,0] += 0.15; write('silicon.xyz', a, format='extxyz')"
-ls -l silicon.xyz
-head -n 3 silicon.xyz
+~~~powershell
+.\.venv\Scripts\python.exe -c "from ase.build import bulk; from ase.io import write; a = bulk('Si', 'diamond', a=5.43, cubic=True); a.positions[0,0] += 0.15; write('silicon.xyz', a, format='extxyz')"
+Get-Item silicon.xyz
+Get-Content -TotalCount 3 silicon.xyz
 ~~~
 
 This is a self-contained teaching structure, not an experimental dataset. The displacement and lattice parameter are in angstroms. The first line should be 8 (the atom count); the second includes the periodic cell information. The file is extended XYZ, which stores the cell and periodic boundary conditions as well as atomic positions.
@@ -158,8 +104,8 @@ This is a self-contained teaching structure, not an experimental dataset. The di
 
 A **single-point calculation** predicts energy, forces and other supported properties for a structure without moving its atoms.
 
-~~~bash
-janus singlepoint --struct silicon.xyz --arch mace_mp --model small --device cpu --out silicon-before.extxyz --no-tracker
+~~~powershell
+.\.venv\Scripts\janus.exe singlepoint --struct silicon.xyz --arch mace_mp --model small --device cpu --out silicon-before.extxyz --no-tracker
 ~~~
 
 Here is what each part means:
@@ -174,14 +120,14 @@ Here is what each part means:
 | --out | Save calculated properties to this file. |
 | --no-tracker | Disable optional carbon-emissions tracking for this exercise. |
 
-The first calculation may download model weights. Read the model's license and use trusted upstream models only. The next calculation using the same cached model should normally not need to download it again.
+The first calculation may download model weights. Read the model's license and use trusted upstream models only. The next calculation using the same cached model should normally not need to download it again. See the [installation audit](validation/INSTALLATION_PATH_AUDIT.md) for the official model URL and independently measured SHA256. Model-loading warnings about weights_only deserve attention: do not change PyTorch security settings to load arbitrary checkpoints.
 
 **Checkpoint:**
 
-~~~bash
-ls -l silicon-before.extxyz
-ls janus_results
-head -n 2 silicon-before.extxyz
+~~~powershell
+Get-Item silicon-before.extxyz
+Get-ChildItem janus_results
+Get-Content -TotalCount 2 silicon-before.extxyz
 ~~~
 
 The result should contain the same eight atoms plus calculated properties, including mace_mp_energy (total energy in eV). Logs and a YAML summary are normally written under janus_results. File creation alone does not prove that a calculation is scientifically valid.
@@ -190,8 +136,8 @@ The result should contain the same eight atoms plus calculated properties, inclu
 
 A **geometry optimization** moves the atoms toward a local minimum of the model's potential energy. In this exercise we keep the lattice fixed.
 
-~~~bash
-janus geomopt --struct silicon.xyz --arch mace_mp --model small --device cpu --fmax 0.05 --steps 100 --out silicon-after.extxyz --no-tracker
+~~~powershell
+.\.venv\Scripts\janus.exe geomopt --struct silicon.xyz --arch mace_mp --model small --device cpu --fmax 0.05 --steps 100 --out silicon-after.extxyz --no-tracker
 ~~~
 
 - fmax is the force convergence threshold, in eV/angstrom. The optimizer aims to reduce the largest atomic force magnitude below 0.05 eV/angstrom.
@@ -202,9 +148,9 @@ You should see a table of optimization steps, energies and maximum forces. If th
 
 **Checkpoint:**
 
-~~~bash
-ls -l silicon-after.extxyz
-ls janus_results
+~~~powershell
+Get-Item silicon-after.extxyz
+Get-ChildItem janus_results
 ~~~
 
 Inspect the final optimization output and log. Reaching a local minimum is not the same as finding the global minimum.
@@ -213,40 +159,40 @@ Inspect the final optimization output and log. Reaching a local minimum is not t
 
 Read both output files using ASE; this does not run another simulation.
 
-~~~bash
-python -c "from ase.io import read; a=read('silicon-before.extxyz'); b=read('silicon-after.extxyz'); print('Energy before (eV):', a.info['mace_mp_energy']); print('Energy after (eV):', b.info['mace_mp_energy'])"
-python -c "from ase.io import read; import numpy as np; a=read('silicon-before.extxyz'); b=read('silicon-after.extxyz'); print('Max force before (eV/A):', np.linalg.norm(a.arrays['mace_mp_forces'], axis=1).max()); print('Max force after (eV/A):', np.linalg.norm(b.arrays['mace_mp_forces'], axis=1).max())"
+~~~powershell
+.\.venv\Scripts\python.exe -c "from ase.io import read; a=read('silicon-before.extxyz'); b=read('silicon-after.extxyz'); print('Energy before (eV):', a.info['mace_mp_energy']); print('Energy after (eV):', b.info['mace_mp_energy'])"
+.\.venv\Scripts\python.exe -c "from ase.io import read; import numpy as np; a=read('silicon-before.extxyz'); b=read('silicon-after.extxyz'); print('Max force before (eV/A):', np.linalg.norm(a.arrays['mace_mp_forces'], axis=1).max()); print('Max force after (eV/A):', np.linalg.norm(b.arrays['mace_mp_forces'], axis=1).max())"
 ~~~
 
-For this deliberately perturbed structure, the expected qualitative outcome is a lower energy and a final maximum force at or below 0.05 eV/angstrom (allow for minor floating-point differences). Check that the atom count and periodic cell remain unchanged. The first prepared native Windows run gave -42.856214 eV before and -42.953633 eV after, with final maximum force 0.044385 eV/angstrom; see the audit for exact results and limitations. These are observed values, not universal tolerances.
+For this deliberately perturbed structure, the expected qualitative outcome is a lower energy and a final maximum force at or below 0.05 eV/angstrom (allow for minor floating-point differences). Check that the atom count and periodic cell remain unchanged. Two runs on the same prepared native Windows machine gave -42.856214 eV before and -42.953633 eV after, with final maximum force 0.044385 eV/angstrom; see the audit for exact results and limitations. These are observed values, not universal tolerances.
 
 If the keys are missing, inspect the stored properties with:
 
-~~~bash
-python -c "from ase.io import read; a=read('silicon-after.extxyz'); print(a.info.keys()); print(a.arrays.keys())"
+~~~powershell
+.\.venv\Scripts\python.exe -c "from ase.io import read; a=read('silicon-after.extxyz'); print(a.info.keys()); print(a.arrays.keys())"
 ~~~
 
 Do not silently substitute a different energy or force quantity.
 
-**Optional automatic check (for humans and agents):** Download [check_results.py](scripts/check_results.py) to your tutorial folder (save the raw Python file, not the GitHub HTML page), then run it inside your activated environment:
+**Optional automatic check (for humans and agents):** Download [check_results.py](scripts/check_results.py) to your tutorial folder (save the raw Python file, not the GitHub HTML page), then run it from the same PowerShell working folder:
 
-~~~bash
-python check_results.py silicon-before.extxyz silicon-after.extxyz
+~~~powershell
+.\.venv\Scripts\python.exe check_results.py silicon-before.extxyz silicon-after.extxyz
 ~~~
 
-The script prints a JSON report with energy, maximum atomic force and PASS/FAIL, and returns a nonzero exit code on failure. It checks the fixed-cell eight-silicon-atom teaching example only. To test its decision logic without any extra Python packages, run `python check_results.py --self-test`. The ten synthetic tests and the first real native Windows ASE/Janus file-reading test have passed. A PASS does not establish the model identity, physical accuracy, or suitability for your own research; confirm these separately.
+The script prints a JSON report with energy, maximum atomic force and PASS/FAIL, and returns a nonzero exit code on failure. It checks the fixed-cell eight-silicon-atom teaching example only. To test its decision logic without any extra Python packages, run `.\.venv\Scripts\python.exe check_results.py --self-test`. The ten synthetic tests and two real native Windows ASE/Janus file-reading tests have passed. A PASS does not establish the model identity, physical accuracy, or suitability for your own research; confirm these separately.
 
-To inspect your files in Windows File Explorer, run the following in Ubuntu:
+To inspect your files in Windows File Explorer, run the following in PowerShell:
 
-~~~bash
+~~~powershell
 explorer.exe .
 ~~~
 
-The current folder opens in Windows on a WSL installation. A crystal visualization program such as [OVITO](https://www.ovito.org/) can open extended XYZ files; load the before and after structures separately to compare them visually. The command-line checks above are sufficient for completing this tutorial.
+The current folder opens in File Explorer. A crystal visualization program such as [OVITO](https://www.ovito.org/) can open extended XYZ files; load the before and after structures separately to compare them visually. The command-line checks above are sufficient for completing this tutorial.
 
 **You have finished the introductory exercise when you can:**
 
-- [ ] Open the terminal and activate the right Python environment.
+- [ ] Open PowerShell in the tutorial folder and use its Python environment.
 - [ ] Generate or locate an input structure.
 - [ ] Run a single-point calculation with a named model and device.
 - [ ] Run a geometry optimization and verify force convergence.
@@ -254,11 +200,11 @@ The current folder opens in Windows on a WSL installation. A crystal visualizati
 
 ## 8. Return tomorrow / run your own calculation
 
-You do not need to reinstall every time. Open Ubuntu and run:
+You do not need to reinstall every time. Open PowerShell and return to the same folder:
 
-~~~bash
-cd ~/janus-tutorial
-source .venv/bin/activate
+~~~powershell
+Set-Location "$HOME\janus-tutorial"
+.\.venv\Scripts\janus.exe --version
 ~~~
 
 To try your own material, copy a CIF or extended XYZ file into the working folder. Confirm the chemical composition, cell and periodic boundary conditions. Replace the input filename in the tutorial commands, use new output filenames, and start with a small structure.
@@ -269,16 +215,13 @@ For research, you may consider the MACE-MPA-0 model (identifier: medium-mpa-0, s
 
 | What you see | What to check |
 | --- | --- |
-| wsl is not recognized | Check Windows version and the official WSL installation instructions. |
-| sudo asks for a password but nothing appears | Type your Ubuntu password and press Enter; no characters are displayed. |
-| python / janus: command not found | Make sure you are in Ubuntu, in the correct folder, and have activated .venv. |
-| ensurepip is not available | Install python3-venv using Step 2 and retry in the tutorial directory. |
-| externally-managed-environment | Create and activate the virtual environment in Step 2; do not override system Python protections. |
-| No such file or directory | Run pwd and ls to check your working folder and spelling (Linux is case-sensitive). |
+| uv is not recognized | Install uv using Step 1, then close and reopen PowerShell. |
+| Python or Janus executable not found | Run Get-Location and Get-ChildItem -Force; check you are in the tutorial folder and completed Step 2 or 3. |
+| No such file or directory | Check the working directory and file name using Get-Location and Get-ChildItem. |
 | Package installation fails | Check Python version, internet connection and the first substantive pip error. Consult Janus/PyTorch installation documentation; do not randomly downgrade packages. |
 | Model download fails | Check access to the official model host and available disk space. Do not download arbitrary checkpoints. |
 | CUDA is unavailable | This tutorial uses --device cpu; a GPU is not required. |
-| Killed / out of memory | Close other memory-heavy programs, keep the example small and check free memory with free -h. |
+| Killed / out of memory | Close other memory-heavy programs, keep the example small and check available memory in Windows Task Manager. |
 | Optimization not converged | Read the log and examine the geometry; a higher step limit may help but cannot fix an unphysical structure. |
 
 When requesting help, include your OS, Python/Janus/PyTorch versions, the exact command, and the relevant error text. Remove credentials and private paths before posting.
@@ -295,7 +238,7 @@ Successful execution is only a software check. A pretrained MLIP is not a substi
 
 ## Roadmap
 
-The first milestone is a verified CPU-only workflow. Further chapters are planned, not implemented: native macOS/Linux validation, NVIDIA CUDA setup under WSL, importing and viewing structures, YAML and Python workflows, short molecular dynamics, and a research-oriented defect screening example. Each new path should have a clean-environment test and recorded results before it is called supported.
+First deliver a verified native Windows CPU tutorial, with a fresh-install test, beginner walkthrough and maintained reference checks. Other OS paths, optional GPU acceleration, visualization, molecular dynamics and research examples are separate extensions. Do not add them to the required beginner path before validation.
 
 ## Official resources and citation
 
@@ -303,7 +246,7 @@ This independent guide complements, rather than replaces, the upstream documenta
 
 - [Janus-core repository](https://github.com/stfc/janus-core) · [installation](https://stfc.github.io/janus-core/user_guide/installation.html) · [command line](https://stfc.github.io/janus-core/user_guide/command_line.html) · [PyPI 0.9.9](https://pypi.org/project/janus-core/0.9.9/)
 - [MACE repository](https://github.com/ACEsuit/mace) · [foundation models and citations](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html)
-- [ASE](https://ase-lib.org/) · [PyTorch installation](https://pytorch.org/get-started/locally/) · [Microsoft WSL](https://learn.microsoft.com/windows/wsl/install)
+- [ASE](https://ase-lib.org/) · [PyTorch installation](https://pytorch.org/get-started/locally/) · [uv](https://docs.astral.sh/uv/)
 
 Please cite the software and model authors using their upstream citation instructions in research outputs.
 
