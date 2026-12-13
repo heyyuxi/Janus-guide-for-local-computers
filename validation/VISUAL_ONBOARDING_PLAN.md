@@ -17,25 +17,31 @@ Goal: make the verified CPU reference exercise approachable to a first-time Wind
 | terminal-anatomy.svg | Created: clearly labeled illustration |
 | reference-result.svg | Created: observed numerical evidence, rounded |
 
-## Phase V2 — real screenshots (pending)
+## Phase V2 — real screenshots (in progress)
 
 Use a clean, dedicated Windows tutorial session. Capture actual application UI and command output; never depict a reconstructed terminal as a real screenshot. Reuse existing environment and saved output when appropriate; do not uninstall working tools simply to capture an installation.
 
 | Priority | Asset (PNG) | Capture / annotation |
 | --- | --- | --- |
 | P0 | step-01-open-powershell | Start search for PowerShell; show ordinary launch, not administrator |
-| P0 | step-02-uv-version | Version check and returning prompt; highlight command and version |
+| P0 | step-02-uv-version | Captured and reviewed: real version check and returning demo prompt |
 | P1 | step-03-install-uv | Actual WinGet installation on a fresh approved environment; note untested until captured |
 | P0 | step-04-create-folder | Test-Path / Get-Location; show intended folder and collision branch separately |
 | P0 | step-05-create-venv | Managed Python creation and Python 3.12.x output |
 | P0 | step-06-install-janus | Successful install and dependency check; crop long output |
-| P0 | step-07-janus-version | Janus 0.9.9 and CPU check |
+| P0 | step-07-janus-version | Captured and reviewed: Janus 0.9.9 and Python 3.12.4; CPU check remains a separate command |
 | P1 | step-08-generate-structure | Input file and atom count 8 |
-| P0 | step-09-model-check | Official download and complete matching SHA256 |
+| P0 | step-09-model-check | Captured and reviewed: complete SHA256 on previously downloaded official file; fresh download not captured |
 | P1 | step-10-singlepoint | Command and actual output file |
 | P0 | step-11-geomopt | Final iteration, energy, maximum force and target |
-| P0 | step-12-pass-output | Actual verifier PASS and measured results |
+| P0 | step-12-pass-output | Captured and reviewed: actual verifier PASS and measured results |
 | P1 | step-13-results-folder | File Explorer showing what to retain and what takes space |
+
+### Capture record — 2026-12-14 local date
+
+Four reviewed PNGs (785 × 408 pixels) committed in `e0475a5e7eb6529d76ed6f46a45be4b55a3b39c7`. Captured only a dedicated Windows PowerShell console window, using the already validated test environment (uv 0.10.4, Janus-core 0.9.9, Python 3.12.4). The automated demo printed the commands and executed them; output is genuine. A generic prompt avoids exposing the personal path. No desktop or unrelated windows were captured. Long commands were recaptured with wrapping enabled. The complete visible content of all four PNGs was reviewed before uploading. No pixel edits were made. The model screenshot uses the previous test filename upstream-mace-small.model; the public tutorial uses reference.model. The verifier operated on saved reference results, not a newly run simulation. No fresh installation or manual typing is implied.
+
+Published PNGs total 49,242 bytes. The temporary capture scripts and both initial/refined PNG sets remain inside the existing project test root for later cleanup; no dependency installation or cache purge occurred.
 
 ## Phase V3 — motion demos (pending)
 
