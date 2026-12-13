@@ -62,7 +62,7 @@ The prepared Windows test environment contained roughly 1 GiB of logical file si
 
 Press the Windows key, search for **PowerShell**, then open it normally (not as administrator). [Illustrated opening steps](docs/visual-guide.md#1-open-powershell-and-get-uv).
 
-Copy one command at a time, press Enter, and wait for the prompt to return. Do not type the prompt itself. If you see `>>>`, type `exit()` to return from Python to PowerShell.
+Copy one command at a time, press Enter, and wait for the prompt to return. Do not type the prompt itself. Long commands may scroll sideways on GitHub; use the code block's copy button when copying a single-command block, or select one line at a time in a multi-command block. On a small screen, open an image separately to read tiny terminal text. If you see `>>>`, type `exit()` to return from Python to PowerShell.
 
 Check whether uv is already installed:
 
