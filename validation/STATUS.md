@@ -74,9 +74,11 @@ The hosted runner used an explicit verified checkpoint path, whereas the local t
 - [x] Third batch: five real PowerShell captures including single-point, dependency check, result listing and two folder troubleshooting examples.
 - [x] Three installation-stage teaching diagrams, including two sourced from actual successful Windows CI log lines; integrated with README and visual guide.
 - [x] Visual-first main README desk review: 33 original command lines retained, 24 section-anchor references checked, all visual files present; see [visual plan](VISUAL_ONBOARDING_PLAN.md).
-- [ ] Desktop/mobile rendered-page review and independent human usability review; additional genuine UI captures / motion demos prioritized by observed need.
+- [x] Public README rendered-page check at 1440 px desktop and emulated 390 px mobile widths: all nine primary images loaded, no article-wide horizontal overflow, seven details elements present. Sampled header and calculation content; see [RC review](RELEASE_CANDIDATE.md).
+- [ ] Independent human usability review; additional genuine UI captures / motion demos prioritized by observed need.
 - [ ] First-time manual uv/WinGet onboarding and independent human beginner walkthrough.
-- [ ] Final tutorial consistency and release review, with limitations stated.
+- [x] Candidate technical and consistency review, including archived-output verification in [CI run 49147466843](https://github.com/heyyuxi/janus-mace-for-beginners/actions/runs/49147466843), with limitations in [RC review](RELEASE_CANDIDATE.md).
+- [ ] Final release decision; independent beginner walkthrough still outstanding.
 - [x] Preserve original local input/output structures, installed version inventory, and sanitized logs/summaries in [reference evidence](evidence/windows-local-reference/README.md).
 - [ ] Clean confirmed disposable local test artifacts after evidence verification and explicit cleanup approval; shared caches remain untouched.
 
