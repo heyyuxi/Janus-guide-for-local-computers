@@ -16,11 +16,15 @@ A free, step-by-step guide for chemistry, materials science and physics students
 | Already using Linux or specifically need WSL | [Optional WSL / Ubuntu walkthrough](docs/wsl.md) (provisional, not required). |
 | macOS, other platforms, GPU acceleration | Not yet verified by this project. See [upstream installation instructions](https://stfc.github.io/janus-core/user_guide/installation.html). |
 
-An internet connection and several GB of free disk space are recommended. The prepared Windows test environment contained roughly 1 GiB of logical file sizes, excluding shared caches and Python itself; a fresh installation may need additional space. 8 GB RAM has not been tested; 16 GB is a conservative starting suggestion, not a measured minimum. Larger simulations require different resources.
+Before starting, check **Settings → System → About**: the system type should be a 64-bit operating system on an x64-based processor. Windows on ARM is not covered. You need an internet connection and several GB of free disk space. The prepared Windows test environment contained roughly 1 GiB of logical file sizes, excluding shared caches and Python itself; a fresh installation may need additional space. 8 GB RAM has not been tested; 16 GB is a conservative starting suggestion, not a measured minimum. Larger simulations require different resources.
 
 ### Using an AI assistant?
 
 Share this repository with your assistant and ask it to read [AGENTS.md](AGENTS.md) and [validation status](validation/STATUS.md). It should explain each step, check your machine, respect permissions, preserve your existing files, and verify actual results. You can also do everything yourself.
+
+## What you will achieve
+
+You will create a tiny silicon crystal, calculate its energy and atomic forces, then relax the atoms without changing the crystal cell. At the end, you will compare two saved results and check whether the largest force is below the chosen threshold. No programming or model training is required.
 
 ## What you are installing
 
@@ -36,7 +40,7 @@ A pretrained model is a ready-to-use approximation to a potential-energy surface
 
 ## 1. Install uv
 
-Open the Windows Start menu, search for **PowerShell**, and open it normally (not as administrator by default). This is where every command in this tutorial goes. Copy the command, paste it, then press Enter. Do not include the terminal prompt.
+Open the Windows Start menu, search for **PowerShell**, and open it normally (not as administrator by default). This is where every command in this tutorial goes. Copy the command, paste it, then press Enter. Use one command at a time, in order, and wait for the PowerShell prompt to return before continuing. Do not type the terminal prompt itself. If the prompt starts with `>>>`, you are inside Python; type `exit()` to return to PowerShell.
 
 Check whether uv is already installed:
 
@@ -44,7 +48,7 @@ Check whether uv is already installed:
 uv --version
 ~~~
 
-If you see a version number, skip the installation command. If Windows does not recognize uv, use WinGet:
+If you see a version number (for example `uv 0.10.4`), uv is already available; skip the installation command. This tutorial was tested with uv 0.10.4. Newer versions may work but are not individually certified. If Windows does not recognize uv, use WinGet:
 
 ~~~powershell
 winget install --id=astral-sh.uv -e
@@ -54,16 +58,28 @@ Review any installation prompts. Close and reopen PowerShell, then run `uv --ver
 
 ## 2. Create your Python environment
 
-Use a new folder. If the name already exists, choose a new name and use it consistently throughout the tutorial. Do not overwrite an existing environment.
+Your home folder is where Windows keeps your personal files. Check whether the tutorial folder already exists:
+
+~~~powershell
+Test-Path "$HOME\janus-tutorial"
+~~~
+
+If the answer is `False`, create the folder below. If it is `True`, stop: do not overwrite it. Resume your own tutorial from Step 8, or choose a different unused folder name and substitute it consistently.
 
 ~~~powershell
 New-Item -ItemType Directory -Path "$HOME\janus-tutorial"
 Set-Location "$HOME\janus-tutorial"
-uv venv --python 3.12
+Get-Location
+~~~
+
+The displayed path should end in `janus-tutorial`. Now let uv download or reuse its own managed Python 3.12, independent of other Python installations:
+
+~~~powershell
+uv venv --managed-python --python 3.12
 .\.venv\Scripts\python.exe --version
 ~~~
 
-uv can use an existing compatible Python or download one if needed. A virtual environment (`.venv`) keeps this project's packages separate from other projects. We use the explicit Windows executable path so you do not need to activate an environment or change PowerShell execution policy.
+The managed-Python option was tested on our hosted Windows runner. You do not need to install Python or Anaconda separately. A virtual environment (`.venv`) keeps this project's packages separate from other projects. We use the explicit Windows executable path so you do not need to activate an environment or change PowerShell execution policy.
 
 **Checkpoint:** Python reports version 3.12.x. Stop and resolve errors before continuing.
 
@@ -78,7 +94,7 @@ uv pip check --python .\.venv\Scripts\python.exe
 .\.venv\Scripts\python.exe -c "import torch, ase, mace; print('PyTorch:', torch.__version__); print('CUDA build:', torch.version.cuda); print('ASE:', ase.__version__); print('MACE:', mace.__version__)"
 ~~~
 
-**Checkpoint:** Janus reports 0.9.9, dependency checks pass, imports work and CUDA build is None. Downloads may take time. The exact transitive dependencies can change; save the resolved versions:
+**Checkpoint:** Janus reports 0.9.9, dependency checks pass, imports work and CUDA build is None. A CPU-only installation can print warnings about unavailable CUDA acceleration; it does not require a GPU. A `Traceback`, failed import or nonzero exit code is different: stop and use Troubleshooting. Downloads may take time. The exact transitive dependencies can change; save the resolved versions:
 
 ~~~powershell
 uv pip freeze --python .\.venv\Scripts\python.exe | Set-Content -Encoding utf8 environment.txt
@@ -88,7 +104,7 @@ Our prepared Windows test used uv 0.10.4, Python 3.12.4, PyTorch 2.15.0+cpu, ASE
 
 ## 4. Create your first atomic structure
 
-You need an input structure before running a calculation. We will generate an eight-atom cubic diamond silicon cell using ASE, with one atom slightly displaced so that the geometry optimizer has something to do.
+You need an input structure before running a calculation. We will generate an eight-atom cubic diamond silicon cell using ASE, with one atom slightly displaced so that the geometry optimizer has something to do. The next line is a complete copy-and-paste command: you do not need to understand or write Python to run it.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -c "from ase.build import bulk; from ase.io import write; a = bulk('Si', 'diamond', a=5.43, cubic=True); a.positions[0,0] += 0.15; write('silicon.xyz', a, format='extxyz')"
@@ -98,14 +114,34 @@ Get-Content -TotalCount 3 silicon.xyz
 
 This is a self-contained teaching structure, not an experimental dataset. The displacement and lattice parameter are in angstroms. The first line should be 8 (the atom count); the second includes the periodic cell information. The file is extended XYZ, which stores the cell and periodic boundary conditions as well as atomic positions.
 
-**Checkpoint:** silicon.xyz exists in the current working folder and contains eight atoms.
+**Checkpoint:** the first line of `silicon.xyz` is `8`. This is the number of atoms, not the energy. The file is your input; keep it unchanged so you can repeat the experiment.
 
 ## 5. Run your first energy calculation
 
 A **single-point calculation** predicts energy, forces and other supported properties for a structure without moving its atoms.
 
+First download the exact reference model from the official MACE release. This is a pretrained model file (about 31 MiB), not a new software installation. In a new tutorial folder:
+
 ~~~powershell
-.\.venv\Scripts\janus.exe singlepoint --struct silicon.xyz --arch mace_mp --model small --device cpu --out silicon-before.extxyz --no-tracker
+curl.exe --fail --location --output reference.model https://github.com/ACEsuit/mace-foundations/releases/download/mace_mp_0/2023-12-10-mace-128-L0_energy_epoch-249.model
+~~~
+
+Stop if the download fails. Check its digital fingerprint (SHA256):
+
+~~~powershell
+(Get-FileHash -LiteralPath reference.model -Algorithm SHA256).Hash.ToLowerInvariant()
+~~~
+
+Expected fingerprint, measured from the official release download:
+
+~~~text
+2ddb079cee0e131eaaf6912ba581b394551ead283e95c99cfe78c605d10b5736
+~~~
+
+Continue only if it matches exactly. The following command uses the verified local file rather than a model alias. This makes the same model available to both calculations.
+
+~~~powershell
+.\.venv\Scripts\janus.exe singlepoint --struct silicon.xyz --arch mace_mp --model reference.model --device cpu --out silicon-before.extxyz --no-tracker
 ~~~
 
 Here is what each part means:
@@ -115,12 +151,12 @@ Here is what each part means:
 | singlepoint | Evaluate the existing geometry. |
 | --struct | Input structure file. |
 | --arch mace_mp | Use the materials-focused MACE calculator. |
-| --model small | Explicitly use the small MACE-MP-0 model; do not rely on changing upstream defaults. |
+| --model reference.model | Use the specific downloaded MACE-MP-0 small checkpoint, not a changing upstream default. |
 | --device cpu | Run on the processor rather than a GPU. |
 | --out | Save calculated properties to this file. |
 | --no-tracker | Disable optional carbon-emissions tracking for this exercise. |
 
-The first calculation may download model weights. Read the model's license and use trusted upstream models only. The next calculation using the same cached model should normally not need to download it again. See the [installation audit](validation/INSTALLATION_PATH_AUDIT.md) for the official model URL and independently measured SHA256. Model-loading warnings about weights_only deserve attention: do not change PyTorch security settings to load arbitrary checkpoints.
+Read the model's license and use trusted upstream models only. Keep `reference.model` in the tutorial folder so the next calculation can reuse it. The fingerprint is our measured digest, not an upstream-signed checksum. See the [installation audit](validation/INSTALLATION_PATH_AUDIT.md) for provenance. Model-loading warnings about weights_only deserve attention: do not change PyTorch security settings to load arbitrary checkpoints.
 
 **Checkpoint:**
 
@@ -137,7 +173,7 @@ The result should contain the same eight atoms plus calculated properties, inclu
 A **geometry optimization** moves the atoms toward a local minimum of the model's potential energy. In this exercise we keep the lattice fixed.
 
 ~~~powershell
-.\.venv\Scripts\janus.exe geomopt --struct silicon.xyz --arch mace_mp --model small --device cpu --fmax 0.05 --steps 100 --out silicon-after.extxyz --no-tracker
+.\.venv\Scripts\janus.exe geomopt --struct silicon.xyz --arch mace_mp --model reference.model --device cpu --fmax 0.05 --steps 100 --out silicon-after.extxyz --no-tracker
 ~~~
 
 - fmax is the force convergence threshold, in eV/angstrom. The optimizer aims to reduce the largest atomic force magnitude below 0.05 eV/angstrom.
@@ -157,7 +193,7 @@ Inspect the final optimization output and log. Reaching a local minimum is not t
 
 ## 7. Check what you calculated
 
-Read both output files using ASE; this does not run another simulation.
+Start with these two commands to read both output files using ASE; this does not run another simulation.
 
 ~~~powershell
 .\.venv\Scripts\python.exe -c "from ase.io import read; a=read('silicon-before.extxyz'); b=read('silicon-after.extxyz'); print('Energy before (eV):', a.info['mace_mp_energy']); print('Energy after (eV):', b.info['mace_mp_energy'])"
@@ -165,6 +201,15 @@ Read both output files using ASE; this does not run another simulation.
 ~~~
 
 For this deliberately perturbed structure, the expected qualitative outcome is a lower energy and a final maximum force at or below 0.05 eV/angstrom (allow for minor floating-point differences). Check that the atom count and periodic cell remain unchanged. Two local runs and one hosted Windows run gave -42.856214 eV before and -42.953633 eV after, with final maximum force 0.044385 eV/angstrom; see the audit for exact results and limitations. These are observed values, not universal tolerances.
+
+Expected results from the three verified runs (rounded):
+
+| Quantity | Before | After |
+| --- | ---: | ---: |
+| Energy (eV) | -42.856214 | -42.953633 |
+| Largest atomic force (eV/angstrom) | 1.330994 | 0.044385 |
+
+The final force is below the target of 0.05 eV/angstrom. This is evidence of convergence for this model and fixed cell, not proof of physical accuracy. Small numerical differences are possible.
 
 If the keys are missing, inspect the stored properties with:
 
@@ -177,7 +222,7 @@ Do not silently substitute a different energy or force quantity.
 **Optional automatic check (for humans and agents):** From the same PowerShell working folder, download the [verifier source](scripts/check_results.py) from this repository (skip the download if you already have the file). If a file with this name exists, inspect it before replacing it:
 
 ~~~powershell
-curl.exe --fail --location --output check_results.py https://raw.githubusercontent.com/heyyuxi/janus-mace-for-beginners/main/scripts/check_results.py
+curl.exe --fail --location --output check_results.py https://raw.githubusercontent.com/heyyuxi/janus-mace-for-beginners/6d7d4891efad15a308b477121b6830d03adeb00c/scripts/check_results.py
 ~~~
 
 Stop if the download fails. Then run:
@@ -186,7 +231,7 @@ Stop if the download fails. Then run:
 .\.venv\Scripts\python.exe check_results.py silicon-before.extxyz silicon-after.extxyz
 ~~~
 
-The script prints a JSON report with energy, maximum atomic force and PASS/FAIL, and returns a nonzero exit code on failure. It checks the fixed-cell eight-silicon-atom teaching example only. To test its decision logic without any extra Python packages, run `.\.venv\Scripts\python.exe check_results.py --self-test`. The ten synthetic tests and three real Windows ASE/Janus file-reading tests have passed. A PASS does not establish the model identity, physical accuracy, or suitability for your own research; confirm these separately.
+The download is pinned to the tested verifier revision. The script prints a JSON report with energy, maximum atomic force and PASS/FAIL, and returns a nonzero exit code on failure. It checks the fixed-cell eight-silicon-atom teaching example only. To test its decision logic without any extra Python packages, run `.\.venv\Scripts\python.exe check_results.py --self-test`. The ten synthetic tests and three real Windows ASE/Janus file-reading tests have passed. A PASS does not establish the model identity, physical accuracy, or suitability for your own research; confirm these separately.
 
 To inspect your files in Windows File Explorer, run the following in PowerShell:
 
@@ -217,6 +262,10 @@ To try your own material, copy a CIF or extended XYZ file into the working folde
 
 For research, you may consider the MACE-MPA-0 model (identifier: medium-mpa-0, supported by recent MACE versions) rather than the small example model. This is a model choice, not an automatic accuracy guarantee. See the [MACE foundation model documentation](https://mace-docs.readthedocs.io/en/latest/guide/foundation_models.html) for training datasets, model licenses, citations and supported applications. Use exactly the same model and relevant numerical settings when comparing energies.
 
+### What to keep (and how to stop using the environment)
+
+Close PowerShell when finished; nothing needs to run in the background. Keep `silicon.xyz`, `silicon-before.extxyz`, `silicon-after.extxyz`, `environment.txt`, and the `janus_results` folder if you need your results. The `.venv` folder holds installed dependencies and can be large. If you no longer need this tutorial, copy your results elsewhere and remove only your own tutorial folder using File Explorer. Do not delete shared uv caches, other Python environments or model files belonging to other projects. uv itself and its managed Python/cache may remain available for future work.
+
 ## Troubleshooting
 
 | What you see | What to check |
@@ -226,6 +275,9 @@ For research, you may consider the MACE-MPA-0 model (identifier: medium-mpa-0, s
 | No such file or directory | Check the working directory and file name using Get-Location and Get-ChildItem. |
 | Package installation fails | Check Python version, internet connection and the first substantive pip error. Consult Janus/PyTorch installation documentation; do not randomly downgrade packages. |
 | Model download fails | Check access to the official model host and available disk space. Do not download arbitrary checkpoints. |
+| Model fingerprint differs | Stop; do not load that file. Check the official URL and report the mismatch. |
+| Warning about cuequivariance or deprecated TorchScript | These appeared in successful CPU tests. Check the final output and exit status rather than treating every warning as failure. |
+| PowerShell says a path does not exist | Run Get-Location; return to your tutorial folder. Do not recreate the environment until you know which folder you are in. |
 | CUDA is unavailable | This tutorial uses --device cpu; a GPU is not required. |
 | Killed / out of memory | Close other memory-heavy programs, keep the example small and check available memory in Windows Task Manager. |
 | Optimization not converged | Read the log and examine the geometry; a higher step limit may help but cannot fix an unphysical structure. |
