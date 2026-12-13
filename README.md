@@ -275,4 +275,6 @@ Please cite the software and model authors using their upstream citation instruc
 
 ## License
 
-This guide is distributed under the existing [BSD 3-Clause License](LICENSE). Upstream software and pretrained model weights have their own licenses; no weights are redistributed here.
+Original tutorial content and example code in this repository are available under the [BSD 3-Clause License](LICENSE). You are welcome to use, adapt, translate and redistribute them, including in academic and commercial settings, subject to the license terms. Retain the required copyright and license notices; do not imply endorsement by the authors.
+
+This is an independent educational project, not an official Janus-core or MACE publication. Upstream software, pretrained model weights and third-party materials remain subject to their respective licenses; no model weights are redistributed here. Please credit the tutorial and cite the relevant upstream software and models when appropriate.
