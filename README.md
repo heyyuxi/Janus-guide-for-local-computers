@@ -1,12 +1,18 @@
-# Janus on your own computer
+# Janus & MACE for Beginners
 
-**From zero to your first atomistic simulation with Janus-core and MACE.**
+**Your first atomistic simulation starts here.**
 
-A practical, unofficial guide for chemistry, materials science and physics students and researchers who have never set up a computational environment. Start on an ordinary laptop: no HPC account, GPU, machine-learning training or prior Python programming is required for the first exercise.
+A free, step-by-step guide to running machine-learned interatomic potentials on your own computer. Written for chemistry, materials science and physics students and researchers who are new to computational tools.
+
+No prior coding, Linux, machine learning or HPC experience is required for the introductory exercise. Start with a small CPU calculation on an ordinary laptop, then move toward your own research questions.
 
 > **Draft / validation pending:** The commands below have been checked against upstream documentation, but this guide has not yet been tested from a clean Windows/WSL installation. Do not treat it as a verified compatibility matrix or research benchmark.
 
 ## Start here
+
+New to everything? Begin with the Windows setup or Python setup below. Work through the numbered steps in order and check your results before continuing.
+
+**Learning path:** [Set up your computer](#1-set-up-ubuntu-on-windows) → [Prepare Python](#2-prepare-python) → [Install Janus and MACE](#3-install-janus-core-and-mace) → [Build a structure](#4-create-your-first-atomic-structure) → [Calculate energy](#5-run-your-first-energy-calculation) → [Relax the structure](#6-run-your-first-geometry-optimization) → [Check your results](#7-check-what-you-calculated) → [Use your own structure](#8-return-tomorrow--run-your-own-calculation).
 
 | Your computer | Where to start |
 | --- | --- |
