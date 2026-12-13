@@ -66,7 +66,9 @@ The hosted runner used an explicit verified checkpoint path, whereas the local t
 - [x] Run single point, fixed-cell geometry optimization and actual-file verifier.
 - [x] Repeat from a fresh working directory with the same environment.
 - [x] Independently provision Python and run the reference workflow on hosted Windows.
-- [ ] First-time manual uv/WinGet onboarding and beginner walkthrough.
+- [x] Maintainer desk review of first-time onboarding; see [beginner review](BEGINNER_REVIEW.md).
+- [ ] Revised CI for relative checkpoint path and pinned verifier download.
+- [ ] First-time manual uv/WinGet onboarding and independent human beginner walkthrough.
 - [ ] Final tutorial consistency and release review, with limitations stated.
 - [ ] Preserve necessary evidence and clean confirmed disposable local test artifacts.
 
