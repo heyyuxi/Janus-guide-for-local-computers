@@ -14,6 +14,10 @@ Check Settings → System → About for an x64-based processor. Have internet ac
 
 Open Start, search for PowerShell and open it normally.
 
+![Illustrated steps to open PowerShell normally using the Windows key and search](visuals/diagrams/open-powershell-steps.svg)
+
+*Navigation diagram, not a capture of the Windows Start menu.*
+
 ![Illustrated PowerShell prompt, uv version command and successful version output](visuals/diagrams/terminal-anatomy.svg)
 
 *Illustration, not a Windows screenshot. The username and prompt on your own computer will differ.*
@@ -36,9 +40,17 @@ Open Start, search for PowerShell and open it normally.
 
 *This demonstration creates an example subfolder inside the existing test environment. Use the folder name and commands in the main tutorial.*
 
+![Selected successful Windows CI output showing CPython 3.12.12 and creation of .venv](visuals/diagrams/python-environment-output.svg)
+
+*Selected actual output from [Windows CI run 49141878464](https://github.com/heyyuxi/janus-mace-for-beginners/actions/runs/49141878464), arranged as a teaching diagram. A Python download may occur first. This is not a local screenshot.*
+
 ## 3. Install the scientific software
 
 **Do:** [Step 3 — install Janus-core and MACE](../README.md#3-install-janus-core-and-mace).
+
+![Selected successful installation output: package resolution, preparation, installation, compatibility check and Janus version](visuals/diagrams/dependency-install-output.svg)
+
+*Selected actual output from the same hosted Windows run. Intermediate lines are omitted. Package counts and times are examples, not required values.*
 
 **Check:** Janus version 0.9.9, successful dependency check, and CUDA build: None. Missing GPU acceleration is expected for this CPU exercise. Stop on an actual failed command.
 
@@ -126,4 +138,4 @@ The same command can return different results depending on your current folder. 
 
 ## Visual coverage
 
-This visual guide has three original explanatory diagrams, twelve real PowerShell screenshots and one staged verifier GIF, including two folder-related troubleshooting examples. Fresh installation, Start-menu / File Explorer captures and other motion demos are not yet included. Their prioritized capture plan is [here](../validation/VISUAL_ONBOARDING_PLAN.md). The text instructions remain available throughout; no image or animation is required to complete the exercise.
+This visual guide has six original teaching diagrams (two based on actual installation logs), twelve real PowerShell screenshots and one staged verifier GIF. First-time WinGet installation, genuine Start-menu / File Explorer captures, local installation recording and additional motion demos remain pending. Their prioritized capture plan is [here](../validation/VISUAL_ONBOARDING_PLAN.md). The text instructions remain available throughout; no image or animation is required to complete the exercise.
