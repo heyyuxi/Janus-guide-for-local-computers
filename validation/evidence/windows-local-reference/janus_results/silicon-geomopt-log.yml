@@ -1,0 +1,55 @@
+
+- timestamp: 2026-12-14 01:01:59,730
+  level: INFO
+  message: 
+    - "Using optimizer: LBFGS"
+  trace: geom_opt
+  line: 301
+
+
+- timestamp: 2026-12-14 01:01:59,740
+  level: INFO
+  message: 
+    - "Before optimisation spacegroup: Cmm2 (35)"
+  trace: geom_opt
+  line: 380
+
+
+- timestamp: 2026-12-14 01:01:59,740
+  level: INFO
+  message: 
+    - "Starting geometry optimization"
+  trace: geom_opt
+  line: 383
+
+
+- timestamp: 2026-12-14 01:02:01,843
+  level: INFO
+  message: 
+    - "After optimization spacegroup: Cmm2 (35)"
+  trace: geom_opt
+  line: 418
+
+
+- timestamp: 2026-12-14 01:02:01,843
+  level: INFO
+  message: 
+    - "Max force: 0.044384627749261885"
+  trace: geom_opt
+  line: 419
+
+
+- timestamp: 2026-12-14 01:02:01,994
+  level: INFO
+  message: 
+    - "Final energy: -42.95363346335132"
+  trace: geom_opt
+  line: 420
+
+
+- timestamp: 2026-12-14 01:02:01,997
+  level: INFO
+  message: 
+    - "Geometry optimization complete"
+  trace: geom_opt
+  line: 450
