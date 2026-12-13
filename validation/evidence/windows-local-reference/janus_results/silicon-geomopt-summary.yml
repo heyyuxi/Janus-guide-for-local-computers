@@ -1,0 +1,38 @@
+command: janus geomopt
+config:
+  arch: mace_mp
+  calc_kwargs: {}
+  device: cpu
+  file_prefix: null
+  filter_class: null
+  fix_symmetry: false
+  fmax: 0.05
+  log: null
+  minimize_kwargs: {}
+  model: small
+  opt_cell_fully: false
+  opt_cell_lengths: false
+  optimizer: LBFGS
+  out: silicon-after.extxyz
+  pressure: 0.0
+  read_kwargs: {}
+  steps: 100
+  struct: silicon.xyz
+  summary: null
+  symmetrize: false
+  symmetry_tolerance: 0.001
+  tracker: false
+  write_kwargs: {}
+  write_traj: false
+info:
+  struct:
+    formula: Si8
+    n_atoms: 8
+    struct_path: silicon.xyz
+output_files:
+  log: <test-root>/janus_results/silicon-geomopt-log.yml
+  optimized_structure: <test-root>/silicon-after.extxyz
+  summary: <test-root>/janus_results/silicon-geomopt-summary.yml
+  trajectory: null
+start_time: 14/12/2026, 01:01:59
+end_time: 14/12/2026, 01:02:01
