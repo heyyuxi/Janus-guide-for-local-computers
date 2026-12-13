@@ -19,7 +19,7 @@ Maintainer desk review of the native Windows PowerShell tutorial, not a human us
 | Verifier download changes over time | Pin the known tested verifier revision and check both that revision and the current repository version in CI. |
 | Unclear cleanup | Identify which result files to preserve and explain shared caches versus the tutorial environment. |
 
-The explicit checkpoint path and SHA256 gate add two commands in exchange for clearer provenance and avoiding loading an unexpected cached model. The earlier hosted run used an absolute checkpoint path; the revised CI exercises the tutorial's relative path and output reading. Its outcome must be recorded before claiming that exact variant passed.
+The explicit checkpoint path and SHA256 gate add two commands in exchange for clearer provenance and avoiding loading an unexpected cached model. The earlier hosted run used an absolute checkpoint path; the revised CI exercises the tutorial's relative path and output reading. [Revised CI run 49141878464](https://github.com/heyyuxi/janus-mace-for-beginners/actions/runs/49141878464) completed successfully. Both verifier invocations returned PASS and the four reference numerical values were identical to previous runs. This is technical evidence, not a human usability study.
 
 ## Human walkthrough protocol (pending)
 
