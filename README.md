@@ -1,12 +1,16 @@
 # Janus & MACE for Beginners
 
-**Your first atomistic simulation starts here.**
+**Your first atomistic simulation starts here — with or without AI.**
 
 A free, step-by-step guide to running machine-learned interatomic potentials on your own computer. Written for chemistry, materials science and physics students and researchers who are new to computational tools.
 
 No prior coding, Linux, machine learning or HPC experience is required for the introductory exercise. Start with a small CPU calculation on an ordinary laptop, then move toward your own research questions.
 
-> **Draft / validation pending:** The commands below have been checked against upstream documentation, but this guide has not yet been tested from a clean Windows/WSL installation. Do not treat it as a verified compatibility matrix or research benchmark.
+> **Draft / validation pending:** Local environment preflight and the output verifier's synthetic tests have been completed. The Janus-core/MACE installation and reference calculation are still unverified. See [validation status](validation/STATUS.md) for evidence and open checks. Do not treat this guide as a verified compatibility matrix or research benchmark.
+
+### Using an AI assistant?
+
+Share this repository with your AI assistant or coding agent. Ask it to read [AGENTS.md](AGENTS.md), the current [validation status](validation/STATUS.md), and the tutorial. It should check your hardware, explain the installation, respect permissions, run the reference example in an isolated environment, and verify actual outputs without inventing results. You can also follow every step yourself.
 
 ## Start here
 
@@ -81,6 +85,8 @@ source .venv/bin/activate
 ~~~
 
 A virtual environment keeps the packages for this project separate from your system Python and other projects.
+
+**If you see `ensurepip is not available`:** Python itself can be installed even when the Ubuntu package needed to initialize virtual environments is missing. This exact error occurred during local preflight. Complete the `sudo apt install` step above and retry in your tutorial directory. If the system requests an administrator password or approval, follow your institution's or computer's authorization process. Do not delete an existing environment or force installation into the system Python.
 
 **Checkpoint:**
 
@@ -209,6 +215,14 @@ python -c "from ase.io import read; a=read('silicon-after.extxyz'); print(a.info
 
 Do not silently substitute a different energy or force quantity.
 
+**Optional automatic check (for humans and agents):** Download [check_results.py](scripts/check_results.py) to your tutorial folder (save the raw Python file, not the GitHub HTML page), then run it inside your activated environment:
+
+~~~bash
+python check_results.py silicon-before.extxyz silicon-after.extxyz
+~~~
+
+The script prints a JSON report with energy, maximum atomic force and PASS/FAIL, and returns a nonzero exit code on failure. It checks the fixed-cell eight-silicon-atom teaching example only. To test its decision logic without any extra Python packages, run `python check_results.py --self-test`. The ten synthetic tests have passed locally; the actual ASE/Janus file-reading path has not yet been tested. A PASS does not establish the model identity, physical accuracy, or suitability for your own research; confirm these separately.
+
 To inspect your files in Windows File Explorer, run the following in Ubuntu:
 
 ~~~bash
@@ -245,6 +259,7 @@ For research, you may consider the MACE-MPA-0 model (identifier: medium-mpa-0, s
 | wsl is not recognized | Check Windows version and the official WSL installation instructions. |
 | sudo asks for a password but nothing appears | Type your Ubuntu password and press Enter; no characters are displayed. |
 | python / janus: command not found | Make sure you are in Ubuntu, in the correct folder, and have activated .venv. |
+| ensurepip is not available | Install python3-venv using Step 2 and retry in the tutorial directory. |
 | externally-managed-environment | Create and activate the virtual environment in Step 2; do not override system Python protections. |
 | No such file or directory | Run pwd and ls to check your working folder and spelling (Linux is case-sensitive). |
 | Package installation fails | Check Python version, internet connection and the first substantive pip error. Consult Janus/PyTorch installation documentation; do not randomly downgrade packages. |
