@@ -34,16 +34,21 @@ jobs:
           uv pip check --python .\.venv\Scripts\python.exe
           .\.venv\Scripts\python.exe -c "import torch, ase, mace; assert torch.version.cuda is None; print(torch.__version__, ase.__version__, mace.__version__)"
           .\.venv\Scripts\janus.exe --version
-          uv pip freeze --python .\.venv\Scripts\python.exe
+          uv pip freeze --python .\.venv\Scripts\python.exe | Set-Content -Encoding utf8 environment.txt
+          Get-Content environment.txt
       - name: Verifier self-tests
         run: .\.venv\Scripts\python.exe scripts/check_results.py --self-test
       - name: Verify upstream checkpoint and calculate
         run: |
-          $model = Join-Path $PWD 'reference.model'
+          $model = 'reference.model'
           curl.exe --fail --location --retry 2 --max-time 180 --output $model https://github.com/ACEsuit/mace-foundations/releases/download/mace_mp_0/2023-12-10-mace-128-L0_energy_epoch-249.model
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ((Get-FileHash -LiteralPath $model -Algorithm SHA256).Hash.ToLowerInvariant() -ne '2ddb079cee0e131eaaf6912ba581b394551ead283e95c99cfe78c605d10b5736') { throw 'Upstream checkpoint hash differs from recorded reference' }
           .\.venv\Scripts\python.exe -c "from ase.build import bulk; from ase.io import write; a=bulk('Si','diamond',a=5.43,cubic=True); a.positions[0,0]+=0.15; write('silicon.xyz',a,format='extxyz')"
-          .\.venv\Scripts\janus.exe singlepoint --struct silicon.xyz --arch mace_mp --model $model --device cpu --out silicon-before.extxyz --no-tracker
-          .\.venv\Scripts\janus.exe geomopt --struct silicon.xyz --arch mace_mp --model $model --device cpu --fmax 0.05 --steps 100 --out silicon-after.extxyz --no-tracker
-          .\.venv\Scripts\python.exe scripts/check_results.py silicon-before.extxyz silicon-after.extxyz
+          .\.venv\Scripts\janus.exe singlepoint --struct silicon.xyz --arch mace_mp --model reference.model --device cpu --out silicon-before.extxyz --no-tracker
+          .\.venv\Scripts\janus.exe geomopt --struct silicon.xyz --arch mace_mp --model reference.model --device cpu --fmax 0.05 --steps 100 --out silicon-after.extxyz --no-tracker
+          .\.venv\Scripts\python.exe -c "from ase.io import read; a=read('silicon-before.extxyz'); b=read('silicon-after.extxyz'); print('Energy before (eV):', a.info['mace_mp_energy']); print('Energy after (eV):', b.info['mace_mp_energy'])"
+          .\.venv\Scripts\python.exe -c "from ase.io import read; import numpy as np; a=read('silicon-before.extxyz'); b=read('silicon-after.extxyz'); print('Max force before (eV/A):', np.linalg.norm(a.arrays['mace_mp_forces'], axis=1).max()); print('Max force after (eV/A):', np.linalg.norm(b.arrays['mace_mp_forces'], axis=1).max())"
+          curl.exe --fail --location --output check_results.py https://raw.githubusercontent.com/heyyuxi/janus-mace-for-beginners/6d7d4891efad15a308b477121b6830d03adeb00c/scripts/check_results.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\.venv\Scripts\python.exe check_results.py silicon-before.extxyz silicon-after.extxyz
