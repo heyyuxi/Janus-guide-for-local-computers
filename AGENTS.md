@@ -4,7 +4,7 @@ This is an independent beginner-first educational repository for Janus-core and 
 
 ## Start here
 
-1. Read [README.md](README.md) and [validation/STATUS.md](validation/STATUS.md). Identify the user's OS, Python version, CPU/GPU, available RAM and disk, and whether they have an existing environment. The introductory path targets Ubuntu 24.04 / WSL2, CPU, Python 3.12, Janus-core 0.9.9 and MACE-MP-0 small.
+1. Read [README.md](README.md) and [validation/STATUS.md](validation/STATUS.md). Identify the user's OS, Python version, CPU/GPU, available RAM and disk, and whether they have an existing environment. Read [installation path audit](validation/INSTALLATION_PATH_AUDIT.md). Native Windows + uv is the leading local candidate after one successful reference run on a prepared machine; WSL is provisional. Target CPU, Python 3.12, Janus-core 0.9.9 and MACE-MP-0 small. Do not require WSL when a native route is appropriate.
 2. Prefer the documented manual commands and upstream documentation. Explain what will happen and where files will be written. Do not claim an untested platform is supported.
 3. Use a new working directory and virtual environment. Do not modify unrelated projects, delete existing environments, use sudo pip, disable security controls or install GPU drivers automatically. Respect all tool and operating-system approval boundaries; do not try to bypass them.
 4. Stop on errors. Report the first meaningful error and verify the fix before continuing. Do not invent logs, numbers, package versions or test results.
