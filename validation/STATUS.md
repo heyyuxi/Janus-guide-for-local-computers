@@ -77,6 +77,7 @@ The hosted runner used an explicit verified checkpoint path, whereas the local t
 - [ ] Desktop/mobile rendered-page review and independent human usability review; additional genuine UI captures / motion demos prioritized by observed need.
 - [ ] First-time manual uv/WinGet onboarding and independent human beginner walkthrough.
 - [ ] Final tutorial consistency and release review, with limitations stated.
-- [ ] Preserve necessary evidence and clean confirmed disposable local test artifacts.
+- [x] Preserve original local input/output structures, installed version inventory, and sanitized logs/summaries in [reference evidence](evidence/windows-local-reference/README.md).
+- [ ] Clean confirmed disposable local test artifacts after evidence verification and explicit cleanup approval; shared caches remain untouched.
 
 No scientific accuracy claim is made. The verifier checks workflow invariants, not the suitability of the model for arbitrary materials.
