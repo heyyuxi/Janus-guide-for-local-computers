@@ -32,6 +32,10 @@ Open Start, search for PowerShell and open it normally.
 
 **Check:** the working path ends in janus-tutorial, and the Python version is 3.12.x.
 
+![Actual folder creation demonstration with Test-Path changing from False to True](visuals/screenshots/step-04-create-folder.png)
+
+*This demonstration creates an example subfolder inside the existing test environment. Use the folder name and commands in the main tutorial.*
+
 ## 3. Install the scientific software
 
 **Do:** [Step 3 — install Janus-core and MACE](../README.md#3-install-janus-core-and-mace).
@@ -47,6 +51,10 @@ Open Start, search for PowerShell and open it normally.
 **Do:** [Step 4 — create your first atomic structure](../README.md#4-create-your-first-atomic-structure).
 
 **Check:** silicon.xyz exists; its first line is 8, the number of atoms. Keep this input unchanged.
+
+![Actual extended XYZ header showing eight atoms and periodic cell information](visuals/screenshots/step-08-generate-structure.png)
+
+*Actual generated input. The demo reuses the existing Python environment from a subfolder, so its executable path differs from the tutorial.*
 
 ## 5. Download the model and calculate energy
 
@@ -64,6 +72,10 @@ Open Start, search for PowerShell and open it normally.
 
 **Check:** silicon-after.extxyz exists, and the final maximum atomic force is at or below the target of 0.05 eV/angstrom. The reference run took 10 optimizer iterations; your result need not take exactly 10.
 
+![Actual optimizer rows ending at iteration 10 with maximum force 0.044385 eV per angstrom](visuals/screenshots/step-11-geomopt.png)
+
+*New optimization in a dedicated demo subfolder using the verified model. Non-optimizer log lines are omitted, and the demo paths differ from the main tutorial.*
+
 ## 7. Read and verify your results
 
 ![Observed reference energy and maximum atomic force before and after relaxation](visuals/diagrams/reference-result.svg)
@@ -78,6 +90,8 @@ Open Start, search for PowerShell and open it normally.
 
 *Actual verifier run on previously saved reference output files. The long command wraps on the terminal; copy the complete command from the main tutorial.*
 
+[Watch the short verifier GIF](visuals/gifs/run-verifier.gif) — four captured stages from an actual command and output, with adjusted pauses (10.4 seconds, looping). The static screenshot above is the non-animated alternative.
+
 ## 8. Return tomorrow
 
 **Do:** [Step 8 — return tomorrow](../README.md#8-return-tomorrow--run-your-own-calculation). Reopen PowerShell, return to your tutorial folder and reuse the environment. [Keep results and clean up safely](../README.md#what-to-keep-and-how-to-stop-using-the-environment).
@@ -88,4 +102,4 @@ Open Start, search for PowerShell and open it normally.
 
 ## Visual coverage
 
-This visual guide has three original explanatory diagrams and four real PowerShell success-state screenshots. Fresh installation, Start-menu / File Explorer captures and motion demos are not yet included. Their prioritized capture plan is [here](../validation/VISUAL_ONBOARDING_PLAN.md). The text instructions remain available throughout; no image or animation is required to complete the exercise.
+This visual guide has three original explanatory diagrams, seven real PowerShell screenshots and one staged verifier GIF. Fresh installation, Start-menu / File Explorer captures and other motion demos are not yet included. Their prioritized capture plan is [here](../validation/VISUAL_ONBOARDING_PLAN.md). The text instructions remain available throughout; no image or animation is required to complete the exercise.
