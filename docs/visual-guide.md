@@ -22,6 +22,10 @@ Open Start, search for PowerShell and open it normally.
 
 **Check:** a version number appears. If not, follow the installation instructions.
 
+![Actual PowerShell output of uv --version showing uv 0.10.4](visuals/screenshots/step-02-uv-version.png)
+
+*Actual PowerShell window capture from an existing validated Windows environment. Commands were run in a scripted demo, with a generic prompt replacing the personal path. This is not a fresh installation capture.*
+
 ## 2. Create a project folder and Python environment
 
 **Do:** [Step 2 — create your Python environment](../README.md#2-create-your-python-environment). Check whether the folder already exists before creating it. Do not replace someone else's environment.
@@ -34,6 +38,10 @@ Open Start, search for PowerShell and open it normally.
 
 **Check:** Janus version 0.9.9, successful dependency check, and CUDA build: None. Missing GPU acceleration is expected for this CPU exercise. Stop on an actual failed command.
 
+![Actual PowerShell output showing Janus-core 0.9.9 and Python 3.12.4](visuals/screenshots/step-07-janus-version.png)
+
+*This capture shows the version checks, not the installation itself. Python patch versions may differ.*
+
 ## 4. Make a small silicon crystal
 
 **Do:** [Step 4 — create your first atomic structure](../README.md#4-create-your-first-atomic-structure).
@@ -45,6 +53,10 @@ Open Start, search for PowerShell and open it normally.
 **Do:** [Step 5 — run your first energy calculation](../README.md#5-run-your-first-energy-calculation). Download the official checkpoint and compare its complete SHA256 fingerprint before loading it.
 
 **Check:** the fingerprint matches, then silicon-before.extxyz appears after a successful single-point calculation. Stop if the fingerprint differs.
+
+![Actual SHA256 calculation for the downloaded MACE-MP-0 small checkpoint](visuals/screenshots/step-09-model-check.png)
+
+*The test copy was named upstream-mace-small.model; your tutorial uses reference.model. Use the exact command and filename in the main tutorial.*
 
 ## 6. Relax the atoms
 
@@ -62,6 +74,10 @@ Open Start, search for PowerShell and open it normally.
 
 **Check:** PASS means the reference workflow passed its checks, not that the model is scientifically accurate for every material.
 
+![Actual result verifier output with status PASS, four reference energy and force values, and an empty errors list](visuals/screenshots/step-12-pass-output.png)
+
+*Actual verifier run on previously saved reference output files. The long command wraps on the terminal; copy the complete command from the main tutorial.*
+
 ## 8. Return tomorrow
 
 **Do:** [Step 8 — return tomorrow](../README.md#8-return-tomorrow--run-your-own-calculation). Reopen PowerShell, return to your tutorial folder and reuse the environment. [Keep results and clean up safely](../README.md#what-to-keep-and-how-to-stop-using-the-environment).
@@ -72,4 +88,4 @@ Open Start, search for PowerShell and open it normally.
 
 ## Visual coverage
 
-This first visual guide has three original explanatory diagrams. Actual Windows UI captures and motion demos are not yet included. Their prioritized capture plan is [here](../validation/VISUAL_ONBOARDING_PLAN.md). The text instructions remain available throughout; no image or animation is required to complete the exercise.
+This visual guide has three original explanatory diagrams and four real PowerShell success-state screenshots. Fresh installation, Start-menu / File Explorer captures and motion demos are not yet included. Their prioritized capture plan is [here](../validation/VISUAL_ONBOARDING_PLAN.md). The text instructions remain available throughout; no image or animation is required to complete the exercise.
