@@ -263,7 +263,7 @@ Inspect the final optimization output and log. Reaching a local minimum is not t
 
 The verifier compares the before and after files and checks the atom count, cell, energy and forces. No extra simulation is run.
 
-**Do:** From the same PowerShell working folder, download the [verifier source](scripts/check_results.py) from this repository (skip the download if you already have the file). If a file with this name exists, inspect it before replacing it:
+**Do:** From the same PowerShell working folder, download the [verifier source](scripts/check_results.py) from this repository. Skip the download only if you already have the trusted pinned revision. If a file with this name exists, inspect it before replacing it:
 
 ~~~powershell
 curl.exe --fail --location --output check_results.py https://raw.githubusercontent.com/heyyuxi/janus-mace-for-beginners/6d7d4891efad15a308b477121b6830d03adeb00c/scripts/check_results.py
