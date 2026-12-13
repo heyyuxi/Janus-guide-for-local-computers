@@ -1,0 +1,42 @@
+# Validation status
+
+This document distinguishes observed results, planned tests, and scientific limitations.
+
+## Target reference workflow
+
+- Platform: Windows 11 / Ubuntu 24.04 under WSL2; x86-64; CPU.
+- Python: 3.12; Janus-core: 0.9.9; model: MACE-MP-0 small (mace_mp / small).
+- Input: eight-atom periodic cubic silicon cell, lattice parameter 5.43 angstrom, first atom displaced by 0.15 angstrom along x.
+- Geometry optimization: fixed cell, fmax 0.05 eV/angstrom, at most 100 steps.
+- Acceptance: finite total energies and forces; same eight Si atoms and periodic cell; initial maximum force above target, lower final total energy, final maximum force within target plus 1e-6 eV/angstrom; logs confirm model and convergence.
+
+## Observed local preflight (2026-12-14, local date)
+
+| Check | Observed result |
+| --- | --- |
+| WSL | Version 2, existing Ubuntu distribution |
+| Ubuntu | 24.04.5 LTS |
+| Python | 3.12.3 |
+| Available WSL memory / disk | Approximately 14 GiB / 58 GiB at inspection |
+| Logical processors visible to WSL | 22 |
+| PyPI connectivity | HTTP 200 |
+| Virtual environment creation | FAILED: ensurepip unavailable |
+| Package query | python3-venv / python3.12-venv not installed; python3-pip not found |
+| System package repair | Pending administrator approval / successful execution |
+| CPU PyTorch / Janus-core installation | Not run |
+| Reference single point / optimization | Not run |
+| Numerical reference and performance | Not measured |
+
+The initial remote test also had a PowerShell-to-Bash quoting problem: it attempted to create a partial virtual environment outside its intended new working directory. This is an automation issue, not a failure of the documented interactive Ubuntu commands. Do not delete an existing environment without verifying its origin and contents.
+
+## Release gate
+
+- [ ] Execute the documented installation in a new virtual environment.
+- [ ] Record dependency versions and exact model/checkpoint provenance.
+- [ ] Run the single point and fixed-cell geometry optimization.
+- [ ] Run the output verifier on actual files and review the optimizer log.
+- [ ] Save sanitized results and timing with hardware and software details.
+- [ ] Repeat the reference calculation from a fresh working directory.
+- [ ] Review the tutorial with a beginner or record that usability testing remains pending.
+
+The verifier's synthetic self-tests only exercise its numerical decision logic. They do not establish that Janus-core, MACE, ASE output parsing or installation work. No platform or scientific model accuracy is certified by this preflight.
