@@ -19,3 +19,12 @@ This is an independent beginner-first educational repository for Janus-core and 
 - Record measured evidence in validation/ rather than marking an entire platform as verified based on documentation or synthetic tests.
 - Do not add a new framework, GUI, model weights, paid service, or large dependency unless the educational benefit justifies it.
 - Preserve BSD-3-Clause notices and respect upstream licenses. Never publish private paths, tokens, research data or full machine logs without checking them first.
+
+## Test environment lifecycle
+
+- Before testing, inventory existing tools, available disk space and project-owned paths. Reuse one dedicated virtual environment for repeat runs when dependency isolation is not the subject of the test.
+- Keep temporary inputs, outputs and downloads under the dedicated test root. Use named run subdirectories to avoid overwriting evidence. Record which paths were created and distinguish shared caches from project-owned files.
+- Measure storage at milestones. Directory file-size sums may overstate physical usage when uv uses hardlinks. Do not attribute preexisting shared caches to this project.
+- Cold-environment tests may temporarily need additional storage; justify the test, limit its scope and keep its cache isolated when practical. Never purge global uv, pip, conda, MACE or other project caches to simulate a cold start.
+- Before cleanup, preserve sanitized inputs, small numerical outputs, package versions, provenance and logs needed to reproduce the claims. Verify evidence is saved and inventory the exact paths eligible for deletion.
+- Remove only confirmed project-owned disposable files after their purpose is complete and within the user's authorization. Respect deletion approval requirements. Do not remove ambiguous or preexisting environments, even if they appear unused. Report retained files and any cleanup blockers.
