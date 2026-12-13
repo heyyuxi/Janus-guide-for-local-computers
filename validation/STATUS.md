@@ -29,6 +29,18 @@ This document distinguishes observed results, planned tests, and scientific limi
 
 The initial remote test also had a PowerShell-to-Bash quoting problem: it attempted to create a partial virtual environment outside its intended new working directory. This is an automation issue, not a failure of the documented interactive Ubuntu commands. Do not delete an existing environment without verifying its origin and contents.
 
+## Verifier self-test evidence
+
+On 2026-12-14 (local date), the exact script from commit `6d7d4891efad15a308b477121b6830d03adeb00c` was downloaded into a separate validation directory and executed using Ubuntu's system Python 3.12.3:
+
+```text
+Ran 10 tests in 0.001s
+OK
+Exit code: 0
+```
+
+The tests cover a valid synthetic case and rejection of changed cell, energy increase, missing forces, inadequate initial force, nonfinite energy, nonfinite forces, nonperiodic boundary, lack of convergence, and wrong species. The test duration is the unit-test runner's reported duration, not an installation or simulation benchmark. Actual extxyz reading and MACE output verification remain pending.
+
 ## Release gate
 
 - [ ] Execute the documented installation in a new virtual environment.
