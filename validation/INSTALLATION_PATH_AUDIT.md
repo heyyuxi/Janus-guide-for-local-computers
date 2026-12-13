@@ -6,7 +6,7 @@ Decision: do not designate WSL as the default until a native Windows route has b
 
 | Path | Purpose | Evidence status |
 | --- | --- | --- |
-| Windows + uv | Primary local candidate | Two reference runs PASS (same prepared workstation) |
+| Windows + uv | Primary local candidate | Two local runs and hosted Windows CI PASS |
 | WSL2 + uv | Local fallback | Pending |
 | WSL2 + apt/venv/pip | Existing draft | Preflight blocked by missing ensurepip support |
 | Official Janus notebooks / Colab | Optional browser introduction | Upstream reuse candidate; not a local workflow |
@@ -41,7 +41,7 @@ The exact verifier from commit 6d7d4891efad15a308b477121b6830d03adeb00c read the
 {"status":"PASS","energy_before_eV":-42.8562140024699,"energy_after_eV":-42.95363346335132,"max_force_before_eV_per_A":1.33099354,"max_force_after_eV_per_A":0.04438463,"errors":[]}
 ```
 
-First-pass verdict: native Windows is now the leading candidate, not a proven universally best path. Cold installation and other platforms remain untested. A repeat run and upstream checkpoint byte comparison are recorded below. These values are one observed reference, not a cross-platform acceptance tolerance or model accuracy benchmark.
+First-pass verdict: native Windows is now the leading candidate, not a proven universally best path. A repeat run, upstream checkpoint byte comparison and independent hosted setup are recorded below. Manual first-time onboarding and other platforms remain untested. These values are one observed reference, not a cross-platform acceptance tolerance or model accuracy benchmark.
 
 ## Repeat run and upstream checkpoint check (2026-12-14 local date)
 
@@ -58,3 +58,16 @@ Hash comparison returned MATCH=True, exit 0. This is our independently measured 
 ## Storage
 
 Prior to this repeat, the Windows test root contained approximately 1000.35 MiB of logical file sizes (including the single venv); WSL test remnants totalled 44 KiB. Shared MACE cache was 318.29 MiB and uv's incremental physical cache cost was not measured. The repeat reused the same venv; the comparison download added approximately 31.07 MiB plus small repeat outputs. No shared caches were removed. Follow the lifecycle policy in AGENTS.md.
+
+## Hosted Windows confirmation
+
+GitHub Actions [run 49140639609](https://github.com/heyyuxi/janus-mace-for-beginners/actions/runs/49140639609), job 151164510694, completed successfully on 2026-12-13 UTC (2026-12-14 local date). The windows-2025 runner used a fresh uv-managed CPython 3.12.12 environment, with persistent uv caching disabled, Janus 0.9.9, ASE 3.30.0, MACE 0.3.17 and PyTorch 2.15.0+cpu. The job log confirms all ten synthetic tests passed, the official checkpoint hash check succeeded, LBFGS converged at iteration 10, and the actual-file verifier returned PASS.
+
+| Quantity | Local (both runs) | Hosted Windows |
+| --- | --- | --- |
+| Initial energy (eV) | -42.8562140024699 | -42.8562140024699 |
+| Final energy (eV) | -42.95363346335132 | -42.95363346335132 |
+| Initial max force (eV/angstrom) | 1.33099354 | 1.33099354 |
+| Final max force (eV/angstrom) | 0.04438463 | 0.04438463 |
+
+The hosted runner used an explicit verified checkpoint path, whereas the local tutorial used the small model alias. This is independent-environment evidence for the numerical workflow, not a physical beginner-machine test. CI provisions uv via an action rather than WinGet; the manual install prompts and first-time user walkthrough remain untested. Exact equality here is observed, not a general tolerance requirement.
