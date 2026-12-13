@@ -70,7 +70,8 @@ The hosted runner used an explicit verified checkpoint path, whereas the local t
 - [x] Revised CI for relative checkpoint path and pinned verifier download: [run 49141878464](https://github.com/heyyuxi/janus-mace-for-beginners/actions/runs/49141878464) passed. Both verifier reports reproduced all four reference numbers.
 - [x] Initial visual guide structure and three explanatory diagrams; see [visual plan](VISUAL_ONBOARDING_PLAN.md).
 - [x] First four actual PowerShell success-state screenshots captured, reviewed and integrated.
-- [ ] Remaining real screenshots, GIF capture, accessibility and render review.
+- [x] Second batch: three real PowerShell screenshots and a staged verifier GIF, source frames reviewed.
+- [ ] Remaining installation/UI captures, additional motion demos, accessibility and render review.
 - [ ] First-time manual uv/WinGet onboarding and independent human beginner walkthrough.
 - [ ] Final tutorial consistency and release review, with limitations stated.
 - [ ] Preserve necessary evidence and clean confirmed disposable local test artifacts.
