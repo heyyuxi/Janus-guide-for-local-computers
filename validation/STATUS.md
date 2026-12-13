@@ -56,3 +56,7 @@ The verifier's synthetic self-tests only exercise its numerical decision logic. 
 ## Native Windows first-pass result (2026-12-14 local date)
 
 See [installation path audit](INSTALLATION_PATH_AUDIT.md) for the successful native Windows CPU run, resolved versions, timings and real verifier output. This is distinct from the WSL preflight table above. The native Windows calculation and actual-file verification have passed once; cold setup, checkpoint provenance, repeatability and beginner walkthrough remain open. The WSL system repair is deferred pending path selection.
+
+## Repeatability and checkpoint evidence
+
+A second native Windows run in a fresh working subdirectory using the same environment reproduced all four verifier values exactly and passed at iteration 10. Direct official release download and cached model SHA256 matched; details in the [audit](INSTALLATION_PATH_AUDIT.md). The upstream release did not publish a digest, so the hash is our observed digest. Cold installation, independent hardware, CI and beginner walkthrough remain open.
