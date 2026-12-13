@@ -1,0 +1,27 @@
+command: janus singlepoint
+config:
+  arch: mace_mp
+  calc_kwargs: {}
+  device: cpu
+  file_prefix: null
+  log: null
+  model: small
+  out: silicon-before.extxyz
+  progress_bar: true
+  properties: []
+  read_kwargs: {}
+  struct: silicon.xyz
+  summary: null
+  tracker: false
+  write_kwargs: {}
+info:
+  struct:
+    formula: Si8
+    n_atoms: 8
+    struct_path: silicon.xyz
+output_files:
+  log: <test-root>/janus_results/silicon-singlepoint-log.yml
+  results: <test-root>/silicon-before.extxyz
+  summary: <test-root>/janus_results/silicon-singlepoint-summary.yml
+start_time: 14/12/2026, 01:01:51
+end_time: 14/12/2026, 01:01:52

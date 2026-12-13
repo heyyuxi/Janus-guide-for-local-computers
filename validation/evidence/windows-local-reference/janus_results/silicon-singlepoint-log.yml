@@ -1,0 +1,15 @@
+
+- timestamp: 2026-12-14 01:01:51,725
+  level: INFO
+  message: 
+    - "Starting single point calculation"
+  trace: single_point
+  line: 380
+
+
+- timestamp: 2026-12-14 01:01:52,021
+  level: INFO
+  message: 
+    - "Single point calculation complete"
+  trace: single_point
+  line: 396
