@@ -53,3 +53,6 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           .\.venv\Scripts\python.exe check_results.py silicon-before.extxyz silicon-after.extxyz
           .\.venv\Scripts\python.exe scripts/check_results.py silicon-before.extxyz silicon-after.extxyz
+      - name: Verify preserved local reference evidence
+        run: |
+          .\.venv\Scripts\python.exe scripts/check_results.py validation/evidence/windows-local-reference/silicon-before.extxyz validation/evidence/windows-local-reference/silicon-after.extxyz
