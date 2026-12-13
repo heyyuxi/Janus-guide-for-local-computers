@@ -73,7 +73,8 @@ The hosted runner used an explicit verified checkpoint path, whereas the local t
 - [x] Second batch: three real PowerShell screenshots and a staged verifier GIF, source frames reviewed.
 - [x] Third batch: five real PowerShell captures including single-point, dependency check, result listing and two folder troubleshooting examples.
 - [x] Three installation-stage teaching diagrams, including two sourced from actual successful Windows CI log lines; integrated with README and visual guide.
-- [ ] Remaining genuine installation/UI captures, additional motion demos, accessibility and render review.
+- [x] Visual-first main README desk review: 33 original command lines retained, 24 section-anchor references checked, all visual files present; see [visual plan](VISUAL_ONBOARDING_PLAN.md).
+- [ ] Desktop/mobile rendered-page review and independent human usability review; additional genuine UI captures / motion demos prioritized by observed need.
 - [ ] First-time manual uv/WinGet onboarding and independent human beginner walkthrough.
 - [ ] Final tutorial consistency and release review, with limitations stated.
 - [ ] Preserve necessary evidence and clean confirmed disposable local test artifacts.
